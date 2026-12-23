@@ -1,0 +1,41 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f9fa">
+  <title>{{ page.title | escape }}</title>
+  <meta name="description" content="{{ page.description | escape }}">
+  <meta name="author" content="Elizabeth Van Le">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ page.title | escape }}">
+  <meta property="og:description" content="{{ page.description | escape }}">
+  <link rel="icon" href="{{ page.prefix }}assets/monogram.svg" type="image/svg+xml">
+  <link rel="preload" href="{{ page.prefix }}assets/albert-sans.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="{{ page.prefix }}assets/style.css">
+  <script defer src="{{ page.prefix }}assets/site.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="frame">
+      <div class="bar">
+        {% if page.home %}<h1>{% endif %}<a class="brand" href="{{ page.home_path }}">Elizabeth Van Le</a>{% if page.home %}</h1>{% endif %}
+        <nav aria-label="Main"><a href="{{ page.prefix }}assets/Elizabeth-Van-Le-CV.pdf" aria-label="CV (PDF)">CV</a><a href="{{ page.prefix }}#news"{% if page.section == "news" %} aria-current="location"{% endif %}>News</a><a href="{{ page.prefix }}#research"{% if page.section == "research" %} aria-current="location"{% endif %}>Research</a><a href="{{ page.prefix }}#projects"{% if page.section == "projects" %} aria-current="location"{% endif %}>Projects</a><a href="{{ page.prefix }}#experience"{% if page.section == "experience" %} aria-current="location"{% endif %}>Experience</a><a href="{{ page.prefix }}#education"{% if page.section == "education" %} aria-current="location"{% endif %}>Education</a></nav>
+      </div>
+    </div>
+  </header>
+  <div class="frame">
+    <main id="main">
+{{ content }}
+    </main>
+    <footer>
+      <span>© 2026 Elizabeth Van Le</span>
+      <div><a href="mailto:vanle.vtl2000@gmail.com">Email</a><a href="https://scholar.google.com/citations?user=337iiD8AAAAJ&amp;hl=en">Google Scholar</a><a href="https://github.com/vanle2000">GitHub</a><a href="https://www.linkedin.com/in/elizabethvanle/">LinkedIn</a></div>
+    </footer>
+  </div>
+</body>
+</html>

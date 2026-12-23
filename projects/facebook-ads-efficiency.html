@@ -1,7 +1,25 @@
 ---
-layout: detail
-title: "Facebook Ads Efficiency & Audience Saturation"
-slug: facebook-ads-efficiency
-collection: project
+layout: academic
 permalink: /projects/facebook-ads-efficiency/
+title: Which ad spending decisions warrant an experiment? | Elizabeth Van Le
+description: A proposed randomized test of advertising budget allocation using a public Kaggle dataset.
+home: false
+home_path: ../../
+prefix: ../../
+section: projects
 ---
+<article class="detail">
+  <p class="meta"><a href="../../#projects">Projects</a> &nbsp; / &nbsp; Facebook ads · Experiment design</p>
+  <h1>Which ad spending decisions warrant an experiment?</h1>
+
+<p class="lede">An ad that records no approved conversions looks like an obvious place to cut spending. I wanted to know how much of the budget fell into that group and what we would need to learn before moving it.</p>
+<h2>What the records show</h2>
+<p>I used the public Kaggle sales conversion dataset to compare spend, clicks, and approved conversions. I separated ads with no approved conversions before calculating cost per conversion. Otherwise, a division by zero could make that spending disappear from the analysis.</p>
+<p>Some audiences cost more to reach than others. The records also reflect targeting and bidding decisions. To find out whether changing the allocation would help, I would need to compare two strategies under similar conditions.</p>
+<h2>How I would test a new allocation</h2>
+<p>I outlined a randomized comparison of the existing budget and a reallocation strategy. I would group segments by historical cost per approved conversion, randomize within each group, and compare cost per approved conversion across arms. The next design steps are to estimate the required sample size and check whether overlapping audiences could affect both arms.</p>
+<p>I would also track the total number of approved conversions. Lower cost per conversion could come at the expense of reaching fewer customers.</p>
+<h2>Analysis and data</h2>
+<div class="links"><a href="https://github.com/vanle2000/Facebook-ads-lose-efficiency-after-audience-saturation/blob/main/reports/executive_summary.md">[Report]</a> <a href="https://github.com/vanle2000/Facebook-ads-lose-efficiency-after-audience-saturation/blob/main/data/raw/Facebook_ads_KAG.csv">[Source data]</a> <a href="https://github.com/vanle2000/Facebook-ads-lose-efficiency-after-audience-saturation">[Code]</a></div>
+  <p class="back"><a href="../../#projects">Back to projects</a></p>
+</article>

@@ -1,41 +1,132 @@
 ---
-layout: default
-title: "Elizabeth Van Le"
+layout: academic
+permalink: /
+title: Elizabeth Van Le
+description: Elizabeth Van Le is a data scientist and a graduate student in Analytics at Georgia Tech. Her interests include causal inference, uncertainty, and human–AI interaction.
+home: true
+home_path: '#top'
+prefix: ''
+section: home
 ---
-
-{% include hero.html %}
-{% include news-feed.html items=site.data.news %}
-
-<main>
-  <div class="section fade-in-up">
-    <div class="section__header">
-      <h2 class="section__title">Selected Projects</h2>
-      <span class="section__count">3 of {{ site.data.projects | size }}</span>
+<section id="about" aria-label="About Elizabeth">
+  <div class="intro">
+    <div class="portrait"><img src="assets/elizabeth-van-le.jpg" alt="Elizabeth Van Le" width="1152" height="1536" fetchpriority="high"></div>
+    <div class="identity">
+      <p class="role">Data Scientist<span class="separator"> · </span><span class="degree">M.S. Student at Georgia Tech</span></p>
+      <div class="contact" id="contact"><a class="email" href="mailto:vanle.vtl2000@gmail.com">vanle.vtl2000 [at] gmail.com</a><div class="icons">
+<a href="https://scholar.google.com/citations?user=337iiD8AAAAJ&amp;hl=en" aria-label="Google Scholar" title="Google Scholar">
+  <svg class="scholar" viewBox="0 0 32 24" aria-hidden="true"><path d="M.6 7.6 15.2 2a2.2 2.2 0 0 1 1.6 0l14.6 5.6a.85.85 0 0 1 0 1.6l-14.6 5.4a2.5 2.5 0 0 1-1.6 0L5 10.8v5.1a1.7 1.7 0 0 1 .5 2.8l.85 3.3H2.1l1-3.3a1.7 1.7 0 0 1 .4-2.8v-5.7L.6 9.2a.85.85 0 0 1 0-1.6ZM7 13l7.9 2.9a3.1 3.1 0 0 0 2.2 0L25 13l.75 5.8c-4 3.6-15.5 3.6-19.5 0Z"/></svg>
+</a>
+<a href="https://github.com/vanle2000" aria-label="GitHub" title="GitHub">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7C5.59.7.4 5.89.4 12.3c0 5.12 3.32 9.46 7.93 11 .58.11.79-.25.79-.56v-2.16c-3.23.7-3.92-1.36-3.92-1.36-.52-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.19 1.78 1.19 1.03 1.78 2.71 1.27 3.37.97.1-.75.4-1.26.73-1.55-2.58-.29-5.28-1.29-5.28-5.73 0-1.27.45-2.31 1.19-3.12-.12-.29-.51-1.47.12-3.07 0 0 .98-.31 3.2 1.19a11 11 0 0 1 5.8 0c2.22-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.78.12 3.07.75.81 1.2 1.85 1.2 3.12 0 4.45-2.72 5.43-5.3 5.72.42.36.78 1.06.78 2.15v3.18c0 .31.21.67.8.56a11.6 11.6 0 0 0 7.9-11C23.6 5.89 18.4.7 12 .7Z"/></svg>
+</a>
+<a href="https://www.linkedin.com/in/elizabethvanle/" aria-label="LinkedIn" title="LinkedIn">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3 1h18a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Zm1.3 8.2h3.2v10.4H4.3zm1.6-5.3a1.86 1.86 0 1 1 0 3.72 1.86 1.86 0 1 1 0-3.72Zm3.7 5.3h3.1v1.42h.04c.48-.83 1.5-1.69 3.16-1.69 3.36 0 3.98 2.2 3.98 5.06v5.61h-3.25v-4.97c0-1.2-.02-2.74-1.68-2.74-1.68 0-1.94 1.31-1.94 2.65v5.06H9.6z"/></svg>
+</a></div></div>
+      <p class="goal">I study how to communicate uncertainty so people can decide <mark>when to trust a model</mark> and when to question it.</p>
     </div>
-    <div class="publication-list publication-list--home">
-      {% for project in site.data.projects limit: 3 %}
-        {% include publication-entry.html item=project kind="project" compact=true %}
-      {% endfor %}
-    </div>
-    <p class="section-more">
-      <a href="{{ '/projects/' | relative_url }}">View all projects →</a>
-    </p>
   </div>
-
-  <div class="section fade-in-up" style="padding-top:0">
-    <div class="section__header">
-      <h2 class="section__title">Research</h2>
-      <span class="section__count">{{ site.data.research | size }} publication</span>
+  <p>Hi, I’m Elizabeth! I’m a data scientist at <a class="quiet" href="#industry">Starpoint Investment</a> and a master’s student in <a class="quiet" href="https://pe.gatech.edu/degrees/analytics">Analytics at Georgia Tech</a>. My research interests include causal inference, statistical learning, and human–AI interaction. At work, I build systems that classify expenses and flag uncertain cases for an accountant to review. I want to understand what helps a reviewer spot a mistake. Would they learn more from a confidence score or from seeing a similar case the model got wrong?</p>
+  <p>I studied computational and applied mathematics at the <a class="quiet" href="https://www.buffalo.edu/">University at Buffalo</a>, where I worked with <a class="quiet" href="https://monjegroup.myportfolio.com/">Dr. Viviana Monje-Galván</a> on <a href="research/membrane-modeling/">molecular simulations of cell membranes</a>. I’ve also worked on scientific modeling at <a class="quiet" href="#merck">Merck</a> and <a class="quiet" href="#adaptive">Adaptive Biotechnologies</a>. Outside of research, I enjoy hiking, camping, and writing movie reviews.</p>
+  <aside class="note" aria-label="Current work and contact">
+    <p><strong>Current work.</strong> In my <a href="projects/criteo-uplift-causal/">Criteo study</a>, I introduced selection bias into data from a randomized advertising experiment. In one sample, the ads appeared to reduce conversions even though the experimental estimate was positive. I tested which methods could recover the effect.</p>
+    <p><strong>Collaboration.</strong> If you study how people interpret model predictions or how AI systems can ask for help, I’d love to <a href="mailto:vanle.vtl2000@gmail.com">hear from you</a>.</p>
+  </aside>
+</section>
+<section id="news">
+  <h2>Recent highlights</h2>
+  <ul class="news">
+    <li><strong>[Oct 2026]</strong> I revisited a <a href="projects/stock-data-pipeline/">forecasting result</a> after a simple baseline reached an R² of 0.997 on simulated prices.</li>
+    <li><strong>[Oct 2026]</strong> I shared an <a href="projects/facebook-ads-efficiency/">analysis of advertising spend</a> and outlined an experiment to test a different allocation.</li>
+    <li><strong>[Sep 2026]</strong> I released the <a href="projects/criteo-uplift-causal/">Criteo causal inference benchmark</a> with results from two selection scenarios.</li>
+    <li><strong>[Aug 2026]</strong> I started my M.S. in Analytics at <a class="quiet" href="#education">Georgia Tech</a>, on the Computational Data Analytics track.</li>
+  </ul>
+  <details class="archive">
+    <summary><span class="closed">More news</span><span class="opened">Less news</span></summary>
+    <ul class="news">
+      <li><strong>[Oct 2024]</strong> I joined M&amp;T Tax Firm as a business intelligence analyst.</li>
+      <li><strong>[Dec 2023]</strong> I completed my B.A. in Computational and Applied Mathematics at the University at Buffalo.</li>
+      <li><strong>[Sep 2023]</strong> Our <a href="research/membrane-modeling/">membrane modeling protocol</a> appeared in the <i>Journal of Visualized Experiments</i>.</li>
+      <li><strong>[May 2023]</strong> I joined Merck for a summer data science co-op.</li>
+      <li><strong>[Jun 2022]</strong> I started a data science internship at Adaptive Biotechnologies in Seattle.</li>
+    </ul>
+  </details>
+</section>
+<section id="research">
+  <h2>Research</h2>
+  <h3 class="topic">Peer-reviewed publication</h3>
+  <article class="entry" id="membrane">
+    <a href="research/membrane-modeling/" class="thumb" tabindex="-1" aria-hidden="true"><img src="assets/figures/membrane.svg" width="360" height="225" alt="Schematic of a bilayer with several lipid species" loading="lazy"></a>
+    <div>
+      <h4><a href="research/membrane-modeling/">Realistic Membrane Modeling using Complex Lipid Mixtures in Simulation Studies</a></h4>
+      <p>Oluwatoyin Campbell, <strong>Van Le</strong>, Angela Aguirre, and Viviana Monje-Galvan</p>
+      <p class="meta"><i>Journal of Visualized Experiments</i>, 199, e65712 (2023)</p>
+      <p>We developed a protocol for building and evaluating simulations of membranes with multiple lipid species. I analyzed how tightly the lipids packed together and how they moved within the membrane.</p>
+      <div class="links"><a href="https://doi.org/10.3791/65712">[DOI]</a> <a href="https://pubmed.ncbi.nlm.nih.gov/37677042/">[PubMed]</a> <a download href="assets/campbell-le-2023.bib">[Download .bib]</a></div>
+    <div id="citation" class="citation" hidden><pre>@article{Campbell2023Membrane,
+  author = {Campbell, Oluwatoyin and Le, Van and Aguirre, Angela and Monje-Galvan, Viviana},
+  title = {Realistic Membrane Modeling using Complex Lipid Mixtures in Simulation Studies},
+  journal = {Journal of Visualized Experiments},
+  year = {2023},
+  number = {199},
+  pages = {e65712},
+  doi = {10.3791/65712},
+  pmid = {37677042}
+}</pre><button type="button" aria-live="polite">Copy citation</button></div>
     </div>
-    <div class="publication-list publication-list--home">
-      {% for item in site.data.research %}
-        {% include publication-entry.html item=item kind="research" compact=true %}
-      {% endfor %}
-    </div>
-    <p class="section-more">
-      <a href="{{ '/research/' | relative_url }}">Explore my research →</a>
-    </p>
+  </article>
+</section>
+<section id="projects"><h2>Selected projects</h2>
+<h3 class="topic">Causal inference and experimentation</h3>
+<article class="entry" id="criteo-uplift-causal">
+  <a href="projects/criteo-uplift-causal/" class="thumb" tabindex="-1" aria-hidden="true"><img src="assets/figures/criteo.svg" width="360" height="225" alt="Can causal estimators recover an experimental result after selection bias?" loading="lazy"></a>
+  <div><h4><a href="projects/criteo-uplift-causal/">Can causal estimators recover an experimental result after selection bias?</a></h4>
+    <p class="meta">Criteo uplift benchmark · Causal inference</p>
+    <p>I created two biased samples from a randomized advertising experiment. Across two outcomes and both samples, the absolute relative bias of augmented inverse probability weighting with boosted propensity scores ranged from 4.6% to 8.4%.</p>
+    <div class="links"><a href="projects/criteo-uplift-causal/">[Study notes]</a> <a href="https://github.com/vanle2000/criteo-uplift-causal">[Code]</a> <a href="https://github.com/vanle2000/criteo-uplift-causal/blob/main/reports/step3_recovery_inflate.md">[Results]</a></div>
   </div>
-</main>
-
-{% include contact-cta.html %}
+</article>
+<article class="entry" id="facebook-ads-efficiency">
+  <a href="projects/facebook-ads-efficiency/" class="thumb" tabindex="-1" aria-hidden="true"><img src="assets/figures/ads.svg" width="360" height="225" alt="Which ad spending decisions warrant an experiment?" loading="lazy"></a>
+  <div><h4><a href="projects/facebook-ads-efficiency/">Which ad spending decisions warrant an experiment?</a></h4>
+    <p class="meta">Facebook ads · Experiment design</p>
+    <p>I found that ads with no approved conversions accounted for 25.1% of spending in one advertiser’s data. I outlined a randomized test to see whether moving that budget would reduce the cost per conversion.</p>
+    <div class="links"><a href="projects/facebook-ads-efficiency/">[Study notes]</a> <a href="https://github.com/vanle2000/Facebook-ads-lose-efficiency-after-audience-saturation">[Code]</a> <a href="https://github.com/vanle2000/Facebook-ads-lose-efficiency-after-audience-saturation/blob/main/reports/executive_summary.md">[Report]</a></div>
+  </div>
+</article>
+<h3 class="topic">Measurement and model evaluation</h3>
+<article class="entry" id="chronic-disease-risk">
+  <a href="projects/chronic-disease-risk/" class="thumb" tabindex="-1" aria-hidden="true"><img src="assets/figures/health.svg" width="360" height="225" alt="What does a state health ranking actually measure?" loading="lazy"></a>
+  <div><h4><a href="projects/chronic-disease-risk/">What does a state health ranking actually measure?</a></h4>
+    <p class="meta">CDC Chronic Disease Indicators · Measurement</p>
+    <p>I audited a ranking that combined counts, percentages, and rates. The units alone could change a state’s position. I proposed comparing like measures within the same year and demographic group.</p>
+    <div class="links"><a href="projects/chronic-disease-risk/">[Study notes]</a> <a href="https://github.com/vanle2000/Chronic-disease-risks-in-US">[Code]</a> <a href="https://github.com/vanle2000/Chronic-disease-risks-in-US/blob/main/sql/04_mart_intervention_priority.sql">[Original SQL]</a></div>
+  </div>
+</article>
+<article class="entry" id="stock-data-pipeline">
+  <a href="projects/stock-data-pipeline/" class="thumb" tabindex="-1" aria-hidden="true"><img src="assets/figures/stock.svg" width="360" height="225" alt="Why a near-perfect price forecast can be misleading" loading="lazy"></a>
+  <div><h4><a href="projects/stock-data-pipeline/">Why a near-perfect price forecast can be misleading</a></h4>
+    <p class="meta">Financial time series · Model evaluation</p>
+    <p>On simulated data, copying today’s price explained 99.7% of the variation in tomorrow’s price. When I switched to daily returns and evaluated on future observations, neither fitted model beat a zero-return forecast.</p>
+    <div class="links"><a href="projects/stock-data-pipeline/">[Study notes]</a> <a href="https://github.com/vanle2000/Stock-based-Recommendation-System">[Code]</a> <a href="https://github.com/vanle2000/Stock-based-Recommendation-System/blob/main/src/models/returns_prediction.py">[Simulation]</a></div>
+  </div>
+</article>
+</section>
+<section id="experience"><h2>Experience</h2><div class="record" id="industry"><span class="date">2024 – Present</span>
+        <div><p><span class="position">Starpoint Investment</span> <span class="where">· Data Scientist</span></p><p>I build tools that reconcile invoices and classify expenses. The model uses a different confidence threshold for each expense category to decide which cases need human review. I joined M&amp;T Tax Firm as a business intelligence analyst in 2024 and became a data scientist in 2026 after the merger.</p></div></div>
+<div class="record" id="merck"><span class="date">Summer 2023</span>
+        <div><p><span class="position">Merck &amp; Co.</span> <span class="where">· Data Science Co-op</span></p><p>I tested eight manufacturing models against experimental measurements and built pipelines that gave engineers access to instrument data across production runs.</p></div></div>
+<div class="record" id="monje"><span class="date">2022 – 2023</span>
+        <div><p><span class="position">Monje Lab, University at Buffalo</span> <span class="where">· Undergraduate Researcher</span></p><p>I used Python to measure membrane thickness, lipid packing, and diffusion in molecular dynamics simulations. This work contributed to our <a href="research/membrane-modeling/">JoVE protocol</a>.</p></div></div>
+<div class="record" id="adaptive"><span class="date">Summer 2022</span>
+        <div><p><span class="position">Adaptive Biotechnologies</span> <span class="where">· Data Science Intern</span></p><p>I compared clustering methods on single-cell data to study patterns in T-cell response with scientists at Adaptive and Microsoft AI for Science.</p></div></div>
+<div class="record" id="liu"><span class="date">2020 – 2022</span>
+        <div><p><span class="position">Liu Lab, University of Houston</span> <span class="where">· Research Assistant</span></p><p>I wrote Python workflows to align peaks and correct baselines in mass spectrometry images used to study nanoparticle uptake.</p></div></div>
+</section>
+<section id="education"><h2>Education</h2><div class="record" id="gt"><span class="date">2026 – Present</span>
+        <div><p><span class="position">Georgia Institute of Technology</span> <span class="where">· M.S. in Analytics</span></p><p>Computational Data Analytics track · Expected December 2028</p></div></div>
+<div class="record" id="buffalo"><span class="date">2022 – 2023</span>
+        <div><p><span class="position">University at Buffalo, SUNY</span> <span class="where">· B.A. in Computational and Applied Mathematics</span></p></div></div>
+<div class="record" id="seattle"><span class="date">2018 – 2020</span>
+        <div><p><span class="position">North Seattle College</span> <span class="where">· Associate of Arts</span></p><p>Business and Chemistry</p></div></div>
+</section>

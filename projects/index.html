@@ -1,55 +1,9 @@
 ---
-layout: default
-title: "Projects"
+layout: none
 permalink: /projects/
+title: Projects | Elizabeth Van Le
+sitemap: false
 ---
-
-<main class="section projects-page">
-  <header class="section__header">
-    <h1 class="section__title">Projects</h1>
-    <span class="section__count">{{ site.data.projects | size }} total</span>
-  </header>
-
-  <p class="hero__bio projects-page__intro">
-    These projects are where I test ideas end to end: beginning with a question,
-    building the data and modeling workflow, and then examining what the result
-    does — and does not — allow me to conclude.
-  </p>
-
-  <div class="projects-page__layout">
-    <aside class="projects-skills" aria-labelledby="technical-skills-title">
-      <div class="projects-skills__inner">
-        <h2 id="technical-skills-title" class="projects-skills__title">Core Skills</h2>
-        <p class="projects-skills__intro">
-          Methods and tools I use across modeling, experimentation, and data systems.
-        </p>
-
-        <div class="projects-skills__groups">
-          {% for group in site.data.resume.skills %}
-            <section class="projects-skills__group">
-              <h3 class="projects-skills__category">{{ group.category }}</h3>
-              <ul class="projects-skills__items">
-                {% for item in group.items %}
-                  <li>{{ item }}</li>
-                {% endfor %}
-              </ul>
-            </section>
-          {% endfor %}
-        </div>
-      </div>
-    </aside>
-
-    <section class="projects-page__work" aria-labelledby="selected-work-title">
-      <div class="projects-page__work-header">
-        <h2 id="selected-work-title">Selected Work</h2>
-      </div>
-      <div class="publication-list publication-list--projects">
-        {% for project in site.data.projects %}
-          {% include publication-entry.html item=project kind="project" %}
-        {% endfor %}
-      </div>
-    </section>
-  </div>
-</main>
-
-{% include contact-cta.html %}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projects | Elizabeth Van Le</title><meta http-equiv="refresh" content="0;url=../#projects"></head>
+<body><a href="../#projects">Elizabeth Van Le · Projects</a></body></html>

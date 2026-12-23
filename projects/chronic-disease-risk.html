@@ -1,7 +1,26 @@
 ---
-layout: detail
-title: "Chronic Disease Risk Intelligence"
-slug: chronic-disease-risk
-collection: project
+layout: academic
 permalink: /projects/chronic-disease-risk/
+title: What does a state health ranking actually measure? | Elizabeth Van Le
+description: I audited a ranking that combined counts, percentages, and rates. The units alone could change a state’s position. I proposed comparing like measures within the same year and demographic group.
+home: false
+home_path: ../../
+prefix: ../../
+section: projects
 ---
+<article class="detail">
+  <p class="meta"><a href="../../#projects">Projects</a> &nbsp; / &nbsp; CDC Chronic Disease Indicators · Measurement</p>
+  <h1>What does a state health ranking actually measure?</h1>
+
+<p class="lede">I found a problem in my first analysis of the CDC’s Chronic Disease Indicators. A state could move up the priority list simply because of how an indicator was recorded.</p>
+<h2>Where the ranking went wrong</h2>
+<p>My original query averaged a numeric column across records grouped by state, topic, and year. That column could contain the percentage of adults with a condition, a rate per 100,000 people, or a count. A large count could dominate the average even when the corresponding rate was low.</p>
+<figure class="diagram"><img alt="Prevalence, rate per 100,000, and count are different measurement units." src="../../assets/figures/health.svg"><figcaption>Three kinds of records that appeared in the same numeric field.</figcaption></figure>
+<p>The classifier had a related problem. Its risk categories used thresholds so large that percentage values always landed in the lowest category. A model could learn how the indicator was recorded and still appear to classify risk accurately.</p>
+<h2>A more useful comparison</h2>
+<p>I proposed comparing prevalence for the same condition, year, and demographic group across states. For example, the gap between a state’s prevalence and the 25th percentile across comparable states can be scaled by the relevant population. The resulting count describes the difference from a chosen benchmark.</p>
+<p>Before using a ranking, I would vary the benchmark and examine which states move. Estimating how many cases an intervention could prevent would require separate evidence about its effect.</p>
+<h2>Audit and code</h2>
+<div class="links"><a href="https://github.com/vanle2000/Chronic-disease-risks-in-US#audit-of-v1-five-defects-i-found-in-my-own-work">[Methods audit]</a> <a href="https://github.com/vanle2000/Chronic-disease-risks-in-US/blob/main/sql/04_mart_intervention_priority.sql">[Original SQL]</a> <a href="https://github.com/vanle2000/Chronic-disease-risks-in-US">[Repository]</a></div>
+  <p class="back"><a href="../../#projects">Back to projects</a></p>
+</article>

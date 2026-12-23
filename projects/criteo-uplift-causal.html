@@ -1,7 +1,38 @@
 ---
-layout: detail
-title: "Criteo Causal Inference & Uplift Stress Test"
-slug: criteo-uplift-causal
-collection: project
+layout: academic
 permalink: /projects/criteo-uplift-causal/
+title: Can causal estimators recover an experimental result after selection bias? | Elizabeth Van Le
+description: I created two biased samples from a randomized advertising experiment. Across two outcomes and both samples, the absolute relative bias of augmented inverse probability weighting with boosted propensity scores
+  ranged from 4.6% to 8.4%.
+home: false
+home_path: ../../
+prefix: ../../
+section: projects
 ---
+<article class="detail">
+  <p class="meta"><a href="../../#projects">Projects</a> &nbsp; / &nbsp; Criteo uplift benchmark · Causal inference</p>
+  <h1>Can causal estimators recover an experimental result after selection bias?</h1>
+
+<p class="lede">In one sample, a simple comparison made advertising look more than three times as effective as the experimental benchmark suggested. In the other, the same comparison reversed the sign of the effect.</p>
+<h2>Design</h2>
+<p>I started with 13,979,592 rows from the Criteo uplift dataset. I selected observations using both the treatment assignment and a score that predicted the outcome. By reversing the selection rule, I created one sample that exaggerated the apparent benefit of advertising and another that understated it.</p>
+<p>Selection changed the mix of observations. I therefore compared estimates with a target derived from the randomized experiment for each sample. Those targets are estimates with their own uncertainty.</p>
+<h2>Conversion results</h2>
+<p>In the upward selection scenario, the unadjusted conversion difference was 0.005397 against a target of 0.001603. That works out to <strong>3.37 times the target</strong>, or <strong>+236.7% relative bias</strong>. The boosted augmented inverse probability weighting (AIPW) estimate was 0.001677.</p>
+<table aria-label="Conversion effect in probability units">
+<thead><tr><th scope="col">Conversion effect</th><th scope="col">Upward selection</th><th scope="col">Downward selection</th></tr></thead>
+<tbody>
+<tr><td>Sample target</td><td>+0.001603</td><td>+0.000402</td></tr>
+<tr><td>Unadjusted</td><td>+0.005397</td><td>−0.003148</td></tr>
+<tr><td>Boosted IPW</td><td>+0.000127</td><td>+0.000402</td></tr>
+<tr><td>Boosted AIPW</td><td>+0.001677</td><td>+0.000369</td></tr>
+</tbody></table>
+<figure class="plot"><a href="../../assets/figures/step3_forest_conversion_inflate.png" aria-label="Enlarge chart"><img alt="Conversion effect estimates and 95% intervals against a target of 0.001603." src="../../assets/figures/step3_forest_conversion_inflate.png"></a><figcaption>Upward selection. The dashed line marks the sample target. Horizontal bars show 95% intervals.</figcaption></figure>
+<figure class="plot"><a href="../../assets/figures/step3_forest_conversion_deflate.png" aria-label="Enlarge chart"><img alt="Conversion estimates in the second scenario, where the raw difference was negative despite a positive target." src="../../assets/figures/step3_forest_conversion_deflate.png"></a><figcaption>Downward selection. The unadjusted comparison falls on the opposite side of zero from the target.</figcaption></figure>
+<h2>What changed my interpretation</h2>
+<p>In the first sample, inverse probability weighting (IPW) brought the measured covariates into close balance, yet the conversion estimate was still 92.1% below its target. Balance alone gave me too little information to judge whether the estimate was reliable.</p>
+<p>For boosted AIPW, the absolute relative biases were 4.6% and 8.3% for conversions, and 8.4% and 5.3% for visits. These four comparisons describe two deliberately constructed scenarios. The method’s performance can change with the selection mechanism, overlap, and model specification.</p>
+<h2>Reports and code</h2>
+<div class="links"><a href="https://github.com/vanle2000/criteo-uplift-causal/blob/main/reports/step1_rct_ground_truth.md">[Randomized baseline]</a> <a href="https://github.com/vanle2000/criteo-uplift-causal/blob/main/reports/step3_recovery_inflate.md">[Upward selection]</a> <a href="https://github.com/vanle2000/criteo-uplift-causal/blob/main/reports/step3_recovery_deflate.md">[Downward selection]</a> <a href="https://github.com/vanle2000/criteo-uplift-causal">[Repository]</a></div>
+  <p class="back"><a href="../../#projects">Back to projects</a></p>
+</article>

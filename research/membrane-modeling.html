@@ -1,7 +1,37 @@
 ---
-layout: detail
-title: "Realistic Membrane Modeling Using Complex Lipid Mixtures in Simulation Studies"
-slug: membrane-modeling
-collection: research
+layout: academic
 permalink: /research/membrane-modeling/
+title: Realistic Membrane Modeling using Complex Lipid Mixtures in Simulation Studies | Elizabeth Van Le
+description: Van Le’s contribution to a 2023 JoVE protocol on the analysis of complex lipid membranes.
+home: false
+home_path: ../../
+prefix: ../../
+section: research
 ---
+<article class="detail">
+  <p class="meta"><a href="../../#research">Research</a> &nbsp; / &nbsp; Computational biophysics</p>
+  <h1>Realistic Membrane Modeling using Complex Lipid Mixtures in Simulation Studies</h1>
+  <p>Oluwatoyin Campbell, <strong>Van Le</strong>, Angela Aguirre, and Viviana Monje-Galvan<br><span class="meta"><i>Journal of Visualized Experiments</i>, 199, e65712 (2023)</span></p>
+<div class="links"><a href="https://doi.org/10.3791/65712">[DOI]</a> <a href="https://pubmed.ncbi.nlm.nih.gov/37677042/">[PubMed]</a> <a download href="../../assets/campbell-le-2023.bib">[Download .bib]</a></div>
+    <div id="citation" class="citation" hidden><pre>@article{Campbell2023Membrane,
+  author = {Campbell, Oluwatoyin and Le, Van and Aguirre, Angela and Monje-Galvan, Viviana},
+  title = {Realistic Membrane Modeling using Complex Lipid Mixtures in Simulation Studies},
+  journal = {Journal of Visualized Experiments},
+  year = {2023},
+  number = {199},
+  pages = {e65712},
+  doi = {10.3791/65712},
+  pmid = {37677042}
+}</pre><button type="button" aria-live="polite">Copy citation</button></div>
+<p class="lede">A cell membrane contains many different kinds of lipids. In a simulation, how can we tell whether the mixture behaves like the membrane we set out to study?</p>
+<h2>The protocol</h2>
+<p>In the Monje Lab at the University at Buffalo, we developed a protocol for constructing, equilibrating, and analyzing membrane models with complex lipid mixtures. One challenge is deciding when the simulated membrane has settled enough to measure its properties.</p>
+<figure class="diagram"><img alt="Schematic showing lipid head groups on the outside of a bilayer and tails pointing inward." src="../../assets/figures/membrane.svg"><figcaption>Schematic of a lipid bilayer. The colors distinguish different lipid species.</figcaption></figure>
+<h2>My contribution</h2>
+<p>I used Python and MDAnalysis to follow lipid motion across a molecular dynamics trajectory. I examined the area per lipid and the thickness of the bilayer to see how tightly the molecules packed together. I also analyzed lipid order and lateral diffusion, which describe how the molecules align and move.</p>
+<p>I helped document the analysis so another researcher could repeat the measurements. The protocol appeared in the <i>Journal of Visualized Experiments</i> in September 2023.</p>
+<h2>What I took from this work</h2>
+<p>The most useful check depended on the question. A model could produce a plausible membrane thickness while leaving open whether the lipids moved realistically. I still use that distinction when I evaluate a model. I start by asking what a person plans to infer from the output and which measurement would let them check that inference.</p>
+<p><a href="https://doi.org/10.3791/65712">Read the published protocol</a></p>
+  <p class="back"><a href="../../#research">Back to research</a></p>
+</article>

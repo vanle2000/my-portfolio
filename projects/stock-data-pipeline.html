@@ -1,7 +1,27 @@
 ---
-layout: detail
-title: "Stock Market Data Pipeline"
-slug: stock-data-pipeline
-collection: project
+layout: academic
 permalink: /projects/stock-data-pipeline/
+title: Why a near-perfect price forecast can be misleading | Elizabeth Van Le
+description: On simulated data, copying today’s price explained 99.7% of the variation in tomorrow’s price. When I switched to daily returns and evaluated on future observations, neither fitted model beat a zero-return forecast.
+home: false
+home_path: ../../
+prefix: ../../
+section: projects
 ---
+<article class="detail">
+  <p class="meta"><a href="../../#projects">Projects</a> &nbsp; / &nbsp; Financial time series · Model evaluation</p>
+  <h1>Why a near-perfect price forecast can be misleading</h1>
+
+<p class="lede">On a simulated price series, a forecast that simply copied today’s closing price achieved an R² of 0.997. I used that result to ask what the evaluation was rewarding.</p>
+<h2>A baseline that exposed the problem</h2>
+<p>I simulated 2,500 prices using geometric Brownian motion with independent shocks. Consecutive prices shared almost all their variation. Predicting that the next price would equal the current one therefore earned a high score, even though that rule had no information about the next shock.</p>
+<figure class="diagram"><img alt="A slowly varying simulated price series above a noisy series of daily returns." src="../../assets/figures/stock.svg"><figcaption>The first 350 prices and one-period returns from the seeded simulation. Each panel uses its own scale.</figcaption></figure>
+<h2>Changing the prediction target</h2>
+<p>I switched the target to the next day’s percentage change and used an expanding training window. Each test period followed the training data, with a one-day gap. I compared two fitted models with a forecast of zero return.</p>
+<table aria-label="Mean out-of-sample scores in the simulation"><thead><tr><th scope="col">Forecast</th><th scope="col">Out-of-sample R²</th></tr></thead>
+<tbody><tr><td>Zero return</td><td>−0.003</td></tr><tr><td>Ridge regression</td><td>−0.008</td></tr><tr><td>Linear support vector regression</td><td>−0.010</td></tr></tbody></table>
+<p>Neither fitted model improved on the baseline. This simulation shows how a high score on price levels can coexist with weak forecasts of changes. It leaves the question of performance on real securities open.</p>
+<h2>Reproduction</h2>
+<div class="links"><a href="https://github.com/vanle2000/Stock-based-Recommendation-System/blob/main/src/models/returns_prediction.py">[Simulation code]</a> <a href="https://github.com/vanle2000/Stock-based-Recommendation-System/blob/main/tests/test_returns_prediction.py">[Tests]</a> <a href="https://github.com/vanle2000/Stock-based-Recommendation-System">[Repository]</a></div>
+  <p class="back"><a href="../../#projects">Back to projects</a></p>
+</article>

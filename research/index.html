@@ -1,60 +1,9 @@
 ---
-layout: default
-title: "Research"
+layout: none
 permalink: /research/
+title: Research | Elizabeth Van Le
+sitemap: false
 ---
-
-{% assign rp = site.data.research_page %}
-{% assign contact = site.data.contact %}
-
-<section class="research-quote fade-in-up">
-  <p class="eyebrow">Research</p>
-  <h1 class="research-quote__text">Building models we can understand, evaluate, and trust.</h1>
-  <p class="research-quote__intro">{{ rp.intro }}</p>
-</section>
-
-<div class="section">
-  <div class="section__header">
-    <h2 class="section__title">Research Interests</h2>
-  </div>
-  <div class="research-interest-grid">
-    {% for item in rp.interests %}
-      <div class="research-interest fade-in-up">
-        <h3 class="research-interest__title">{{ item.title }}</h3>
-        <p class="research-interest__desc">{{ item.description }}</p>
-      </div>
-    {% endfor %}
-  </div>
-</div>
-
-<div class="section" style="padding-top:0">
-  <div class="section__header">
-    <h2 class="section__title">Research Experience</h2>
-  </div>
-  {% for exp in rp.experience %}
-    <article class="research-exp fade-in-up">
-      <h3 class="research-exp__lab">
-        <a href="{{ exp.lab_url }}" target="_blank" rel="noopener">{{ exp.lab }}</a>
-      </h3>
-      <p class="research-exp__meta">{{ exp.institution }} · {{ exp.pi }} · {{ exp.years }}</p>
-
-      <div class="research-exp__narrative">
-        {{ exp.story | markdownify }}
-      </div>
-    </article>
-  {% endfor %}
-</div>
-
-<div class="section" style="padding-top:0">
-  <div class="section__header">
-    <h2 class="section__title">Publications</h2>
-    <span class="section__count"><a href="{{ contact.google_scholar }}" target="_blank" rel="noopener">Google Scholar →</a></span>
-  </div>
-  <div class="publication-list">
-    {% for item in site.data.research %}
-      {% include publication-entry.html item=item kind="research" %}
-    {% endfor %}
-  </div>
-</div>
-
-{% include contact-cta.html %}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research | Elizabeth Van Le</title><meta http-equiv="refresh" content="0;url=../#research"></head>
+<body><a href="../#research">Elizabeth Van Le · Research</a></body></html>
