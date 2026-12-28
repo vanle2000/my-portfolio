@@ -10,8 +10,4 @@ This GitHub Pages site uses Jekyll and the existing Pages workflow. The homepage
 - Change typography or spacing in `assets/style.css`. The local Albert Sans font is distributed under the SIL Open Font License in `assets/albert-license.txt`.
 - When updating a publication, update the on-page BibTeX and the downloadable citation together. The profile photo uses CSS framing. The CV link opens `assets/Elizabeth-Van-Le-CV.pdf`.
 
-## Local preview
 
-Use Ruby 3.3 and Bundler. Run `bundle install`, then `bundle exec jekyll serve --baseurl /my-portfolio`. Open `http://localhost:4000/my-portfolio/`. Check the links to the CV, paper, and project pages before merging.
-
-The existing Actions workflow deploys pushes to main. Review the portrait, CV, and profile text before publishing.
