@@ -76,7 +76,20 @@ section + section { margin-top: 3rem }
 .icons .scholar { width: 1.75rem }
 .icons a:hover { color: var(--link) }
 .goal { text-wrap: balance; max-width: 42rem }
-mark { color: inherit; background: linear-gradient(transparent 45%, rgb(108 79 173 / 28%) 45% 95%, transparent 95%); box-decoration-break: clone; -webkit-box-decoration-break: clone }
+.goal mark {
+  color: inherit;
+  white-space: nowrap;
+  background: linear-gradient(transparent 45%, rgb(108 79 173 / 28%) 45% 95%, transparent 95%) left center / 100% 100% no-repeat;
+}
+@keyframes lavender-sweep {
+  from { background-size: 0% 100% }
+  to { background-size: 100% 100% }
+}
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .goal mark { animation: lavender-sweep 440ms cubic-bezier(.22,.65,.32,1) 300ms backwards }
+  .goal mark:nth-of-type(2) { animation-delay: 820ms }
+  .goal mark:nth-of-type(3) { animation-delay: 1340ms }
+}
 .note { padding: .75rem 1rem; border-radius: 6px; background: var(--panel) }
 .note p { margin-bottom: .375rem }
 .note p:last-child, .entry p:last-child { margin: 0 }
@@ -167,7 +180,6 @@ th { font-weight: 600; background: var(--panel) }
   .bar nav a { padding-inline: 0 }
   .role { text-wrap: balance }
   .degree { white-space: nowrap }
-  .goal mark { white-space: nowrap }
   .separator { display: none }
   .degree { display: block; margin-top: .12rem }
 }
