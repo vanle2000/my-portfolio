@@ -15,8 +15,8 @@ layout: null
   <meta property="og:description" content="{{ page.description | escape }}">
   <link rel="icon" href="{{ page.prefix }}assets/monogram.svg" type="image/svg+xml">
   <link rel="preload" href="{{ page.prefix }}assets/albert-sans.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="{{ page.prefix }}assets/style.css">
-  <script defer src="{{ page.prefix }}assets/site.js"></script>
+  <link rel="stylesheet" href="{{ page.prefix }}assets/style.css?v={{ site.time | date: '%s' }}">
+  <script defer src="{{ page.prefix }}assets/site.js?v={{ site.time | date: '%s' }}"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
