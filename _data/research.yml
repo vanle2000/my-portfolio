@@ -1,10 +1,10 @@
 - slug: membrane-modeling
   title: "Realistic Membrane Modeling Using Complex Lipid Mixtures in Simulation Studies"
-  authors: "Olivia Campbell, Van Le, Andres Aguirre, and Viviana Monje-Galván"
+  authors: "Oluwatoyin Campbell, Van Le, Angela Aguirre, and Viviana Monje-Galvan"
   venue: "JoVE (Journal of Visualized Experiments), e65712 · 2023"
   year: 2023
-  figure: "/assets/images/membrane-workflow.svg"
-  figure_alt: "Diagram of a biological membrane moving through simulation, measurement, and interpretation"
+  figure: "https://cloudfront.jove.com/CDNSource/teasers/65712.jpg"
+  figure_alt: "Still from the published JoVE video protocol"
   pubmed: "https://pubmed.ncbi.nlm.nih.gov/37677042/"
   tags: [Molecular Dynamics, Deep Learning, CHARMM, Python, Membrane Biophysics]
   summary: >
