@@ -54,7 +54,7 @@ header { position:sticky; top:0; z-index:5; background:var(--paper); border-bott
 .bar nav a { font-size:.945rem; padding-block:.75rem; color:#464c55 }
 .bar a:hover,.bar nav [aria-current] { color:var(--link); text-decoration:none }
 .bar nav [aria-current] { box-shadow:inset 0 -2px #c9b7eb }
-.cv { font-weight:600; display:flex; align-items:center; gap:.2rem; padding:.65rem 0; order:2 }
+.cv { font-weight:600; display:flex; align-items:center; gap:.2rem; padding:.65rem 0 }
 .bar a.brand:hover { color:var(--ink) }
 .bar .cv:hover { color:var(--hover); text-decoration:underline }
 h2 { font-size:1.38rem; margin-bottom:1.25rem; border-bottom:1px solid var(--line); padding-bottom:.58rem }
@@ -68,7 +68,7 @@ strong { font-weight:620 }
   .bar { position:relative; min-height:3.72rem; gap:.8rem; flex-wrap:wrap }
   .bar nav { flex:1 0 100%; display:grid; grid-template-columns:1fr 1fr; gap:0 1rem; padding:.45rem 0 }
   .bar nav a { padding:.66rem .15rem }
-  .cv { order:0; padding-inline:.38rem }
+  .cv { padding-inline:.38rem }
   #menu:not([hidden]) { display:block }
   #menu:not([hidden])[aria-expanded=false] + nav { display:none }
   #menu { color:var(--ink); font:500 .96rem 'Albert Sans',system-ui,sans-serif; padding:.75rem 0 .75rem .15rem; background:transparent; border:none; min-width:2.85rem }

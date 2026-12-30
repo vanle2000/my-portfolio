@@ -27,12 +27,12 @@ layout: null
         <a class="cv" href="{{ page.prefix }}assets/Elizabeth-Van-Le-CV.pdf" aria-label="CV (PDF)">CV <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
         <button id="menu" type="button" hidden aria-controls="navigation" aria-expanded="false">Menu</button>
         <nav id="navigation" aria-label="Main">
+          <a href="{{ page.prefix }}#news"{% if page.section == "news" %} aria-current="location"{% endif %}>News</a>
           <a href="{{ page.prefix }}#research"{% if page.section == "research" %} aria-current="location"{% endif %}>Research</a>
           <a href="{{ page.prefix }}#publication"{% if page.section == "publication" %} aria-current="location"{% endif %}>Publication</a>
           <a href="{{ page.prefix }}#projects"{% if page.section == "projects" %} aria-current="location"{% endif %}>Projects</a>
           <a href="{{ page.prefix }}#experience"{% if page.section == "experience" %} aria-current="location"{% endif %}>Experience</a>
           <a href="{{ page.prefix }}#education"{% if page.section == "education" %} aria-current="location"{% endif %}>Education</a>
-          <a href="{{ page.prefix }}#news"{% if page.section == "news" %} aria-current="location"{% endif %}>News</a>
         </nav>
       </div>
     </div>
