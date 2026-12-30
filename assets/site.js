@@ -2,20 +2,55 @@ const links = [...document.querySelectorAll('nav a[href^="#"]')];
 if (links.length) {
   const sections = links.map(a => document.getElementById(a.hash.slice(1)));
   const header = document.querySelector('header');
+  const motion = matchMedia('screen and (prefers-reduced-motion: no-preference) and (forced-colors: none)');
+  // The introduction and projects can span several screens. Fade their rows independently.
+  const items = [...document.querySelectorAll('main > section:not(#about, #projects), #about > *, #projects > *')];
+  function fadeEdges(headerBottom) {
+    if (!motion.matches) return;
+    const height = window.innerHeight;
+    const band = Math.min(165, (height - headerBottom) * 0.24);
+    if (band <= 0) return;
+    const opacity = items.map(item => {
+      const rect = item.getBoundingClientRect();
+      const distance = Math.min(rect.bottom - headerBottom, height - rect.top);
+      // A short heading should be fully opaque as soon as it fits on screen.
+      const range = Math.max(1, Math.min(band, rect.height));
+      const t = Math.max(0, Math.min(1, distance / range));
+      return (t * t * (3 - 2 * t)).toFixed(3);
+    });
+    items.forEach((item, i) => {
+      if (item.style.getPropertyValue('--edge-opacity') !== opacity[i]) {
+        item.style.setProperty('--edge-opacity', opacity[i]);
+      }
+    });
+  }
   function highlight() {
-    const top = header.getBoundingClientRect().bottom + 36;
+    const headerBottom = header.getBoundingClientRect().bottom;
+    const top = headerBottom + 36;
     const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
     const target = document.getElementById(location.hash.slice(1));
     let current = sections.filter(s => s.getBoundingClientRect().top <= top).pop();
     if (atEnd) current = sections.includes(target) && target.getBoundingClientRect().top > top - 45 ? target : sections[sections.length - 1];
+    fadeEdges(headerBottom);
     for (const [i, anchor] of links.entries()) {
-      if (current === sections[i]) anchor.setAttribute('aria-current', 'location');
-      else anchor.removeAttribute('aria-current');
+      if (current === sections[i]) {
+        if (!anchor.hasAttribute('aria-current')) anchor.setAttribute('aria-current', 'location');
+      } else anchor.removeAttribute('aria-current');
     }
   }
+  let pending = false;
+  function scheduleUpdate() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(() => {
+      pending = false;
+      highlight();
+    });
+  }
   highlight();
-  for (const type of ['scroll','resize','hashchange','pageshow']) window.addEventListener(type, highlight, {passive:true});
-  document.querySelectorAll('details').forEach(d => d.addEventListener('toggle', highlight));
+  for (const type of ['scroll','resize','hashchange','pageshow']) window.addEventListener(type, scheduleUpdate, {passive:true});
+  motion.addEventListener('change', scheduleUpdate);
+  if ('ResizeObserver' in window) new ResizeObserver(scheduleUpdate).observe(document.querySelector('main'));
 }
 for (const panel of document.querySelectorAll('.citation')) {
   const toggle = document.createElement('button');
