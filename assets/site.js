@@ -1,39 +1,17 @@
-// On small screens, keep the CV visible and move section links into a disclosure.
-// Without JavaScript the links stay in the document flow.
-const menu = document.getElementById('menu');
-const nav = document.getElementById('navigation');
-menu.hidden = false;
-function setMenu(open) {
-  menu.setAttribute('aria-expanded', String(open));
-  menu.textContent = open ? 'Close' : 'Menu';
+// A longer name or a narrow screen can wrap the fixed navigation onto extra lines.
+const pageHeader = document.querySelector('header');
+function fitHeader() {
+  document.documentElement.style.setProperty('--header-height', pageHeader.offsetHeight + 'px');
 }
-function menuIsOpen() {
-  return menu.getAttribute('aria-expanded') === 'true';
-}
-menu.addEventListener('click', () => setMenu(!menuIsOpen()));
-nav.addEventListener('click', event => {
-  if (event.target.closest('a')) setMenu(false);
-});
-document.addEventListener('click', event => {
-  if (menuIsOpen() && !nav.contains(event.target) && !menu.contains(event.target)) setMenu(false);
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && menuIsOpen()) {
-    setMenu(false);
-    menu.focus();
-  }
-});
-document.querySelector('header').addEventListener('focusout', event => {
-  if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setMenu(false);
-});
-matchMedia('(max-width: 53rem)').addEventListener('change', () => setMenu(false));
+fitHeader();
+if ('ResizeObserver' in window) new ResizeObserver(fitHeader).observe(pageHeader);
+else window.addEventListener('resize', fitHeader);
 
 const links = [...document.querySelectorAll('nav a[href^="#"]')];
 if (links.length) {
   const sections = links.map(a => document.getElementById(a.hash.slice(1)));
-  const header = document.querySelector('header');
   function highlight() {
-    const headerBottom = header.getBoundingClientRect().bottom;
+    const headerBottom = pageHeader.getBoundingClientRect().bottom;
     const top = headerBottom + 36;
     const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
     const target = document.getElementById(location.hash.slice(1));

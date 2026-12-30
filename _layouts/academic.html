@@ -6,7 +6,7 @@ layout: null
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fdfdff">
+  <meta name="theme-color" content="#f8f9fa">
   <title>{{ page.title | escape }}</title>
   <meta name="description" content="{{ page.description | escape }}">
   <meta name="author" content="Elizabeth Van Le">
@@ -24,9 +24,8 @@ layout: null
     <div class="frame">
       <div class="bar">
         {% if page.home %}<h1>{% endif %}<a class="brand" href="{{ page.home_path }}">Elizabeth Van Le</a>{% if page.home %}</h1>{% endif %}
-        <a class="cv" href="{{ page.prefix }}assets/Elizabeth-Van-Le-CV.pdf" aria-label="CV (PDF)">CV</a>
-        <button id="menu" type="button" hidden aria-controls="navigation" aria-expanded="false">Menu</button>
         <nav id="navigation" aria-label="Main">
+          <a class="cv" href="{{ page.prefix }}assets/Elizabeth-Van-Le-CV.pdf" aria-label="CV (PDF)">CV</a>
           <a href="{{ page.prefix }}#news"{% if page.section == "news" %} aria-current="location"{% endif %}>News</a>
           <a href="{{ page.prefix }}#research"{% if page.section == "research" %} aria-current="location"{% endif %}>Research</a>
           <a href="{{ page.prefix }}#publication"{% if page.section == "publication" %} aria-current="location"{% endif %}>Publication</a>
@@ -41,10 +40,12 @@ layout: null
     <main id="main">
 {{ content }}
     </main>
-    <footer id="contact">
-      <span>© 2026 Elizabeth Van Le</span>
-      <div><a href="mailto:vanle.vtl2000@gmail.com">Email</a><a href="https://scholar.google.com/citations?user=337iiD8AAAAJ&amp;hl=en">Google Scholar</a><a href="https://github.com/vanle2000">GitHub</a><a href="https://www.linkedin.com/in/elizabethvanle/">LinkedIn</a></div>
-    </footer>
   </div>
+  <hr class="footer-line">
+  <footer id="contact" class="frame">
+    <span>© 2026 Elizabeth Van Le</span>
+    <div><a href="mailto:vanle.vtl2000@gmail.com">Email</a><a href="https://scholar.google.com/citations?user=337iiD8AAAAJ&amp;hl=en">Google Scholar</a><a href="https://github.com/vanle2000">GitHub</a><a href="https://www.linkedin.com/in/elizabethvanle/">LinkedIn</a></div>
+    <a class="back-top" href="#top">Back to top</a>
+  </footer>
 </body>
 </html>
