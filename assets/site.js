@@ -32,43 +32,6 @@ const links = [...document.querySelectorAll('nav a[href^="#"]')];
 if (links.length) {
   const sections = links.map(a => document.getElementById(a.hash.slice(1)));
   const header = document.querySelector('header');
-  const motion = matchMedia('screen and (prefers-reduced-motion: no-preference) and (forced-colors: none)');
-  const items = [...document.querySelectorAll('main > section:not(#projects), #projects > .study, #projects > .other')];
-  let previousY = window.scrollY;
-  let outgoing, restoreTimer;
-  function restoreReading() {
-    if (!outgoing) return;
-    clearTimeout(restoreTimer);
-    outgoing.classList.remove('is-exiting');
-    outgoing.style.removeProperty('--exit-opacity');
-    outgoing = null;
-  }
-  function fadeOnExit(headerBottom) {
-    const delta = window.scrollY - previousY;
-    previousY = window.scrollY;
-    if (!motion.matches || delta < 0) return restoreReading();
-    if (!delta) return;
-
-    // Only fade the last part of the section passing behind the sticky header.
-    const band = Math.min(180, (window.innerHeight - headerBottom) * 0.22);
-    for (const item of items) {
-      const rect = item.getBoundingClientRect();
-      const remaining = rect.bottom - headerBottom;
-      const range = Math.min(band, rect.height * 0.5);
-      if (remaining <= 0 || remaining >= range) continue;
-      if (outgoing !== item) {
-        restoreReading();
-        outgoing = item;
-        item.classList.add('is-exiting');
-      }
-      const progress = 1 - remaining / range;
-      item.style.setProperty('--exit-opacity', (1 - progress * progress).toFixed(3));
-      clearTimeout(restoreTimer);
-      restoreTimer = setTimeout(restoreReading, 180);
-      return;
-    }
-    restoreReading();
-  }
   function highlight() {
     const headerBottom = header.getBoundingClientRect().bottom;
     const top = headerBottom + 36;
@@ -76,7 +39,6 @@ if (links.length) {
     const target = document.getElementById(location.hash.slice(1));
     let current = sections.filter(s => s.getBoundingClientRect().top <= top).pop();
     if (atEnd) current = sections.includes(target) && target.getBoundingClientRect().top > top - 45 ? target : sections[sections.length - 1];
-    fadeOnExit(headerBottom);
     for (const [i, anchor] of links.entries()) {
       if (current === sections[i]) {
         if (!anchor.hasAttribute('aria-current')) anchor.setAttribute('aria-current', 'location');
@@ -94,7 +56,6 @@ if (links.length) {
   }
   highlight();
   for (const type of ['scroll','resize','hashchange','pageshow']) window.addEventListener(type, scheduleUpdate, {passive:true});
-  motion.addEventListener('change', scheduleUpdate);
   if ('ResizeObserver' in window) new ResizeObserver(scheduleUpdate).observe(document.querySelector('main'));
 }
 for (const panel of document.querySelectorAll('.citation')) {
@@ -135,6 +96,12 @@ for (const panel of document.querySelectorAll('.citation')) {
 // Fictional cases with fixed, human-readable criteria. No messages leave the page.
 const handoff = document.querySelector('.handoff');
 if (handoff) {
+  // The link from the study plan opens the examples directly.
+  function revealExample() {
+    if (location.hash === '#handoff') handoff.open = true;
+  }
+  revealExample();
+  window.addEventListener('hashchange', revealExample);
   const cases = [
     {
       reply: null,

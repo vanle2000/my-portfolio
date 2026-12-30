@@ -13,7 +13,7 @@ section: research
   <h1>When should an AI agent ask for clarification?</h1>
   <p class="lede">One agent sends a task to another and gets a delivery receipt. The first agent moves on. If nobody accepted the task, it can quietly disappear from the queue.</p>
   <p>At work, I’m exploring whether a large language model can judge these handoffs. I’m interested in two decisions. Has the receiving agent taken responsibility? If the judge is uncertain, what should the system do next?</p>
-  <p class="annotation">This is a study plan. The <a href="../../#llm-as-a-judge">three examples on the homepage</a> use fictional messages and a written scoring guide. They illustrate the task without using company records or reporting model results.</p>
+  <p class="annotation">This is a study plan. The <a href="../../#handoff">three examples on the homepage</a> use fictional messages and a written scoring guide. They illustrate the task without using company records or reporting model results.</p>
   <h2>What would count as a correct judgment?</h2>
   <p>I’d start with pairs of fictional conversations that differ only in the receiving agent’s reply. Two reviewers would independently label each record as accepted, declined or unresolved. I’d report how often they disagree and ask them to resolve disagreements before comparing the judge with their labels.</p>
   <p>A judge can be confident that a handoff is unresolved. It can also be unsure how to interpret a reply. I want to measure those two situations separately.</p>
@@ -31,5 +31,5 @@ section: research
     <li><a href="https://aclanthology.org/2026.acl-industry.14/">Calibrating LLM Judges</a> · ACL 2026. A way to estimate a judge’s uncertainty when its hidden states are available.</li>
     <li><a href="https://proceedings.mlr.press/v97/geifman19a.html">SelectiveNet</a> · ICML 2019. A framework for studying errors alongside the share of predictions a model chooses to make.</li>
   </ul>
-  <p class="back"><a href="../../#research">← Back to current research</a></p>
+  <p class="back"><a href="../../#llm-as-a-judge">← Back to current research</a></p>
 </article>
