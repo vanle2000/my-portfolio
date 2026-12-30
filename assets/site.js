@@ -3,26 +3,41 @@ if (links.length) {
   const sections = links.map(a => document.getElementById(a.hash.slice(1)));
   const header = document.querySelector('header');
   const motion = matchMedia('screen and (prefers-reduced-motion: no-preference) and (forced-colors: none)');
-  // The introduction and projects can span several screens. Fade their rows independently.
-  const items = [...document.querySelectorAll('main > section:not(#about, #projects), #about > *, #projects > *')];
-  function fadeEdges(headerBottom) {
-    if (!motion.matches) return;
-    const height = window.innerHeight;
-    const band = Math.min(165, (height - headerBottom) * 0.24);
-    if (band <= 0) return;
-    const opacity = items.map(item => {
+  const items = [...document.querySelectorAll('main > section:not(#projects), #projects > .study')];
+  let previousY = window.scrollY;
+  let outgoing, restoreTimer;
+  function restoreReading() {
+    if (!outgoing) return;
+    clearTimeout(restoreTimer);
+    outgoing.classList.remove('is-exiting');
+    outgoing.style.removeProperty('--exit-opacity');
+    outgoing = null;
+  }
+  function fadeOnExit(headerBottom) {
+    const delta = window.scrollY - previousY;
+    previousY = window.scrollY;
+    if (!motion.matches || delta < 0) return restoreReading();
+    if (!delta) return;
+
+    // Only fade the last part of the section passing behind the sticky header.
+    const band = Math.min(180, (window.innerHeight - headerBottom) * 0.22);
+    for (const item of items) {
       const rect = item.getBoundingClientRect();
-      const distance = Math.min(rect.bottom - headerBottom, height - rect.top);
-      // A short heading should be fully opaque as soon as it fits on screen.
-      const range = Math.max(1, Math.min(band, rect.height));
-      const t = Math.max(0, Math.min(1, distance / range));
-      return (t * t * (3 - 2 * t)).toFixed(3);
-    });
-    items.forEach((item, i) => {
-      if (item.style.getPropertyValue('--edge-opacity') !== opacity[i]) {
-        item.style.setProperty('--edge-opacity', opacity[i]);
+      const remaining = rect.bottom - headerBottom;
+      const range = Math.min(band, rect.height * 0.5);
+      if (remaining <= 0 || remaining >= range) continue;
+      if (outgoing !== item) {
+        restoreReading();
+        outgoing = item;
+        item.classList.add('is-exiting');
       }
-    });
+      const progress = 1 - remaining / range;
+      item.style.setProperty('--exit-opacity', (1 - progress * progress).toFixed(3));
+      clearTimeout(restoreTimer);
+      restoreTimer = setTimeout(restoreReading, 180);
+      return;
+    }
+    restoreReading();
   }
   function highlight() {
     const headerBottom = header.getBoundingClientRect().bottom;
@@ -31,7 +46,7 @@ if (links.length) {
     const target = document.getElementById(location.hash.slice(1));
     let current = sections.filter(s => s.getBoundingClientRect().top <= top).pop();
     if (atEnd) current = sections.includes(target) && target.getBoundingClientRect().top > top - 45 ? target : sections[sections.length - 1];
-    fadeEdges(headerBottom);
+    fadeOnExit(headerBottom);
     for (const [i, anchor] of links.entries()) {
       if (current === sections[i]) {
         if (!anchor.hasAttribute('aria-current')) anchor.setAttribute('aria-current', 'location');

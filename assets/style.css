@@ -87,11 +87,12 @@ section + section { margin-top: 3rem }
 }
 @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   html:has(#about) { scroll-behavior: smooth }
-  :is(main > section:not(#about, #projects), #about > *, #projects > *) {
-    opacity: var(--edge-opacity, 1);
-    transition: opacity 220ms ease-out;
+  :where(main > section, #projects > .study) { transition: opacity 200ms ease-out }
+  .is-exiting {
+    opacity: var(--exit-opacity, 1);
+    transition-duration: 600ms;
   }
-  :is(main > section, #about > *, #projects > *):focus-within {
+  :is(main > section, #projects > .study):focus-within {
     opacity: 1;
     transition: none;
   }
