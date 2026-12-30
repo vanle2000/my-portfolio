@@ -26,9 +26,11 @@ section: home
       <p class="goal">When an LLM judges another agent’s work, should the system <mark>act</mark>, <mark>ask for clarification</mark>, or <mark>defer to a person</mark>?</p>
     </div>
   </div>
-  <p>At work, I set thresholds for when a model’s prediction needs human review. I hope to pursue a PhD in computer science focused on uncertainty quantification and decision algorithms for multi-agent systems.</p>
+  <p>Hi, I’m Elizabeth! I’m a data scientist at <a class="quiet" href="#starpoint">Starpoint Investment</a> and a master’s student at <a class="quiet" href="#gt">Georgia Tech</a> on the Computational Data Analytics track. I hope to pursue a PhD in computer science focused on <a href="research/llm-as-a-judge/">uncertainty quantification for LLM judges</a> and decision algorithms for multi-agent systems.</p>
+  <p>As a math student at the University at Buffalo, I built a pipeline in the <a href="#monje">Monje Lab</a> to prepare molecular simulation trajectories for deep learning. At <a href="#merck">Merck</a>, I used a recurrent neural network to forecast process conditions from instrument readings. Today, I set confidence thresholds to decide which expense classifications need human review. That work drew me to a question I want to study in multi-agent systems. How much confidence should an agent need before it acts, especially when a mistake is costly?</p>
+  <p>I’m also interested in causal inference. My <a href="projects/criteo-uplift-causal/">work on selection bias</a> in advertising experiments made me think about how to measure the benefit of asking for help. If agents ask only on the hardest tasks, a simple comparison of completion rates could make useful advice look ineffective.</p>
   <aside class="note" aria-label="Current research and collaboration">
-    <p id="llm-as-a-judge"><strong>LLM-as-a-Judge.</strong> I’m exploring how a large language model can judge handoffs between agents. A message can reach its destination while the task still has no owner. Can the judge tell the difference? I want to measure how often the judge is wrong at each confidence level, then test whether a follow-up question prevents missed handoffs. <a href="research/llm-as-a-judge/">Read the study plan</a> <span class="status">(work in progress)</span></p>
+    <p id="llm-as-a-judge"><strong>LLM-as-a-Judge.</strong> When one agent says “I passed it on,” did the other agent accept the task? I’m exploring how a language model could judge these handoffs. I plan to compare its confidence with how often human reviewers agree with its verdict, then test whether a follow-up question prevents missed handoffs. <a href="research/llm-as-a-judge/">Read the study plan</a> <span class="status">(work in progress)</span></p>
     <details id="handoff" class="handoff">
       <summary>Try judging a handoff</summary>
       <div class="handoff-body">
@@ -67,34 +69,53 @@ section: home
 <section id="news">
   <h2>News</h2>
   <ul class="news">
-    <li><time datetime="2026-10">Oct 2026</time> I revisited a <a href="projects/stock-data-pipeline/">forecasting result</a> after a simple baseline reached an R² of 0.9973 on simulated prices.</li>
-    <li><time datetime="2026-10">Oct 2026</time> I shared an <a href="projects/facebook-ads-efficiency/">analysis of advertising spend</a> and outlined an experiment to test a different allocation.</li>
-    <li><time datetime="2026-09">Sep 2026</time> <span>I released a <a href="projects/criteo-uplift-causal/">causal inference benchmark</a> using two selection rules to study how bias changes the estimated effect of advertising.</span></li>
-    <li><time datetime="2026-08">Aug 2026</time> <span>I started my M.S. in Analytics at Georgia Tech.</span></li>
+    <li><time datetime="2026-10">[Oct, 2026]</time> I revisited a <a href="projects/stock-data-pipeline/">stock forecasting result</a> after a simple baseline reached an R² of 0.9973 on simulated prices.</li>
+    <li><time datetime="2026-10">[Oct, 2026]</time> I shared my <a href="projects/facebook-ads-efficiency/">analysis of ad spending</a> and proposed an experiment to test a new allocation.</li>
+    <li><time datetime="2026-09">[Sep, 2026]</time> I released a <a href="projects/criteo-uplift-causal/">causal inference benchmark</a> using the Criteo ad experiment.</li>
+    <li><time datetime="2026-08">[Aug, 2026]</time> I started my <a href="#gt">M.S. in Analytics</a> at Georgia Tech.</li>
+    <li><time datetime="2024-10">[Oct, 2024]</time> I joined M&amp;T Tax Firm as a <a href="#mt">BI analyst</a>.</li>
   </ul>
   <details class="archive">
     <summary><span class="closed">More news</span><span class="opened">Less news</span></summary>
     <ul class="news">
-      <li><time datetime="2024-10">Oct 2024</time> I joined M&amp;T Tax Firm as a business intelligence analyst.</li>
-      <li><time datetime="2023-12">Dec 2023</time> I completed my B.A. in Computational and Applied Mathematics at the University at Buffalo.</li>
-      <li><time datetime="2023-09">Sep 2023</time> <span>Our <a href="research/membrane-modeling/">membrane modeling protocol</a> appeared in the <i>Journal of Visualized Experiments</i>.</span></li>
-      <li><time datetime="2023-05">May 2023</time> I joined Merck for a summer data science co-op.</li>
-      <li><time datetime="2022-06">Jun 2022</time> I started a data science internship at Adaptive Biotechnologies in Seattle.</li>
+      <li><time datetime="2023-12">[Dec, 2023]</time> I completed my B.A. in Computational and Applied Mathematics at the University at Buffalo.</li>
+      <li><time datetime="2023-09">[Sep, 2023]</time> <span>Our <a href="research/membrane-modeling/">membrane modeling protocol</a> appeared in the <i>Journal of Visualized Experiments</i>.</span></li>
+      <li><time datetime="2023-05">[May, 2023]</time> I joined Merck for a summer data science co-op.</li>
+      <li><time datetime="2022-06">[Jun, 2022]</time> I started a data science internship at Adaptive Biotechnologies in Seattle.</li>
     </ul>
   </details>
 </section>
 
 <section id="research">
   <h2 id="research-heading">Research</h2>
-  <h3 class="topic" id="publication">Peer-reviewed publication</h3>
+  <div id="research-experience">
+    <div class="record" id="monje">
+      <span class="date">2022 – 2023</span>
+      <div>
+        <h3>Monje Lab, University at Buffalo <span class="where">Undergraduate Research Assistant</span></h3>
+        <p>I built an end-to-end analytics pipeline to turn simulated trajectories into inputs for a deep learning model. I used Python and MDAnalysis to track lipid packing, membrane thickness and diffusion over time. I also contributed to our <a href="research/membrane-modeling/">published simulation protocol</a>.</p>
+      </div>
+    </div>
+    <div class="record" id="liu">
+      <span class="date">2020 – 2022</span>
+      <div>
+        <h3>Liu Lab, University of Houston <span class="where">Undergraduate Research Assistant</span></h3>
+        <p>I wrote Python workflows to correct baselines, align peaks and reduce the dimensionality of mass spectrometry images for a study of nanoparticle uptake.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="publication">
+  <h2>Publication</h2>
   <article class="study paper" id="membrane" aria-labelledby="paper-title">
     <a class="journal-frame" href="https://www.jove.com/v/65712/author-spotlight-advancing-cell-membrane-biophysics-exploring" aria-label="Watch the published JoVE video protocol"><img src="https://cloudfront.jove.com/CDNSource/teasers/65712.jpg" alt="A researcher working at a computer in the JoVE video protocol" width="1280" height="720" loading="lazy" referrerpolicy="no-referrer"><span class="journal-label">JoVE video protocol</span></a>
     <div class="study-copy">
-      <h4 id="paper-title"><a href="research/membrane-modeling/">Realistic Membrane Modeling using Complex Lipid Mixtures in Simulation Studies</a></h4>
+      <h3 id="paper-title"><a href="research/membrane-modeling/">Realistic Membrane Modeling using Complex Lipid Mixtures in Simulation Studies</a></h3>
       <p class="byline">Oluwatoyin Campbell, <strong>Van Le</strong>, Angela Aguirre, and Viviana Monje-Galvan</p>
-      <p class="journal"><i>Journal of Visualized Experiments</i>, 199, e65712 (2023)</p>
+      <p class="journal"><strong>Peer-reviewed</strong> · <i>Journal of Visualized Experiments</i>, 199, e65712 (2023)</p>
       <p class="finding">We published a protocol for building and analyzing simulated membranes. I used Python and MDAnalysis to measure how tightly lipids packed together and how they moved over time.</p>
-      <div class="study-links paper-links"><a href="https://doi.org/10.3791/65712">DOI</a><a href="https://pubmed.ncbi.nlm.nih.gov/37677042/">PubMed</a><a href="research/membrane-modeling/">Study notes</a><a class="bib-file" download href="assets/campbell-le-2023.bib">Download .bib</a></div>
+      <div class="study-links paper-links"><a href="https://doi.org/10.3791/65712">DOI</a><a href="https://pubmed.ncbi.nlm.nih.gov/37677042/">PubMed</a><a href="https://www.jove.com/v/65712/author-spotlight-advancing-cell-membrane-biophysics-exploring">Video</a><a href="research/membrane-modeling/"><span class="full-label">Study notes</span><span class="short-label">Notes</span></a><a class="bib-file" download href="assets/campbell-le-2023.bib">Download .bib</a></div>
       <div id="citation" class="citation" hidden><pre>@article{Campbell2023Membrane,
   author = {Campbell, Oluwatoyin and Le, Van and Aguirre, Angela and Monje-Galvan, Viviana},
   title = {Realistic Membrane Modeling using Complex Lipid Mixtures in Simulation Studies},
@@ -107,21 +128,6 @@ section: home
 }</pre><button type="button" aria-live="polite">Copy citation</button></div>
     </div>
   </article>
-  <h3 class="topic" id="research-experience">Research experience</h3>
-  <div class="record" id="monje">
-    <span class="date">2022 – 2023</span>
-    <div>
-      <h4>Monje Lab, University at Buffalo <span class="where">Undergraduate Research Assistant</span></h4>
-      <p>I built an end-to-end analytics pipeline to turn simulated trajectories into inputs for a deep learning model. I used Python and MDAnalysis to track lipid packing, membrane thickness and diffusion over time. I also contributed to our <a href="research/membrane-modeling/">published simulation protocol</a>.</p>
-    </div>
-  </div>
-  <div class="record" id="liu">
-    <span class="date">2020 – 2022</span>
-    <div>
-      <h4>Liu Lab, University of Houston <span class="where">Undergraduate Research Assistant</span></h4>
-      <p>I wrote Python workflows to correct baselines, align peaks and reduce the dimensionality of mass spectrometry images for a study of nanoparticle uptake.</p>
-    </div>
-  </div>
 </section>
 
 <section id="projects">
@@ -218,41 +224,7 @@ section: home
     </div>
   </dialog>
 </article>
-  <h3 class="topic">Measurement and model evaluation</h3>
-<article class="study" id="chronic-disease-risk" aria-labelledby="chronic-disease-risk-title">
-  <a class="plot" href="https://github.com/vanle2000/Chronic-disease-risks-in-US/blob/main/sql/04_mart_intervention_priority.sql#L35-L59" aria-label="The original SQL assigned weights of 40% to burden, 30% to source mix, 20% to record count and 10% to change."><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 188" font-family="Albert Sans, sans-serif" style="font-variant-numeric:tabular-nums">
-<text x="4" y="16" font-size="14.6" fill="#232937" text-anchor="start" font-weight="620">Weights in the original SQL score</text>
-<text x="4" y="50.5" font-size="13.3" fill="#515b6d" text-anchor="start" font-weight="450">Burden</text>
-<rect x="112" y="38" width="144" height="16" fill="#bbc6db" rx="1.6"/>
-<text x="263" y="50.5" font-size="13.3" fill="#232937" text-anchor="start" font-weight="580">40%</text>
-<text x="4" y="83.5" font-size="13.3" fill="#515b6d" text-anchor="start" font-weight="450">Source mix</text>
-<rect x="112" y="71" width="108" height="16" fill="#7050ae" rx="1.6"/>
-<text x="227" y="83.5" font-size="13.3" fill="#232937" text-anchor="start" font-weight="580">30%</text>
-<text x="4" y="116.5" font-size="13.3" fill="#515b6d" text-anchor="start" font-weight="450">Record count</text>
-<rect x="112" y="104" width="72" height="16" fill="#7050ae" rx="1.6"/>
-<text x="191" y="116.5" font-size="13.3" fill="#232937" text-anchor="start" font-weight="580">20%</text>
-<text x="4" y="149.5" font-size="13.3" fill="#515b6d" text-anchor="start" font-weight="450">Change</text>
-<rect x="112" y="137" width="36" height="16" fill="#bbc6db" rx="1.6"/>
-<text x="155" y="149.5" font-size="13.3" fill="#232937" text-anchor="start" font-weight="580">10%</text>
-<path d="M112 29L112 160" stroke="#abb3bf" stroke-width="1"/>
-<rect x="5" y="172" width="12" height="10" fill="#7050ae" rx="1"/>
-<text x="23" y="182" font-size="13" fill="#515b6d" text-anchor="start" font-weight="450">Reporting characteristics</text>
-</svg></a>
-  <div class="study-copy">
-    <h4 id="chronic-disease-risk-title"><a href="projects/chronic-disease-risk/">Can reporting more data raise a state’s ranking?</a></h4>
-    <p class="finding">I audited my original CDC analysis and found that I had given record counts a 20% weight. That choice could reward more reporting, even if two states had the same disease prevalence.</p>
-    <div class="study-links"><a href="projects/chronic-disease-risk/"><span class="full-label">Study notes</span><span class="short-label">Notes</span></a><a href="https://github.com/vanle2000/Chronic-disease-risks-in-US">Code</a><button type="button" data-figure aria-controls="chronic-disease-risk-detail" aria-haspopup="dialog" hidden><span class="full-label">Figure &amp; data</span><span class="short-label">View data</span></button></div>
-  </div>
-  <dialog class="result-panel" id="chronic-disease-risk-detail" aria-labelledby="chronic-disease-risk-caption">
-    <div class="panel-title"><h3 id="chronic-disease-risk-caption">What the original priority score weighted</h3><form method="dialog"><button type="submit" autofocus>Close</button></form></div>
-    <div class="panel-content">
-      <div class="plot-detail" aria-hidden="true"></div>
-      <table class="audit-table" aria-label="What the original priority score weighted"><thead><tr><th scope="col">Term</th><th scope="col">What the query used</th><th scope="col">Weight</th></tr></thead><tbody><tr><th scope="row">Burden</th><td>Rank of the mean across mixed units</td><td>40%</td></tr><tr><th scope="row">Source mix</th><td>Rank of the share of records from mortality sources</td><td>30%</td></tr><tr><th scope="row">Record count</th><td>Rank of the number of records</td><td>20%</td></tr><tr><th scope="row">Change</th><td>Fractional change from the previous observation</td><td>10%</td></tr></tbody></table>
-      <p>The query labeled records by source. Its mortality term measured the share of rows from mortality data sources. To calculate a mortality rate, I would need the number of deaths and the population at risk over the same period.</p><p>These are the weights written into the SQL formula. The inputs used different scales, so the weights alone cannot tell us how much each term changed any state’s rank.</p>
-      <div class="study-links"><a href="https://github.com/vanle2000/Chronic-disease-risks-in-US/blob/main/sql/04_mart_intervention_priority.sql#L35-L59">Scoring formula</a><a href="https://github.com/vanle2000/Chronic-disease-risks-in-US/blob/main/src/data/preprocessing.py#L131-L134">Source flag</a><a href="https://github.com/vanle2000/Chronic-disease-risks-in-US#audit-of-v1-five-defects-i-found-in-my-own-work">Audit</a></div>
-    </div>
-  </dialog>
-</article>
+  <h3 class="topic" id="machine-learning">Machine Learning</h3>
 <article class="study" id="stock-data-pipeline" aria-labelledby="stock-data-pipeline-title">
   <a class="plot" href="https://github.com/vanle2000/Stock-based-Recommendation-System/blob/main/src/models/returns_prediction.py" aria-label="Mean out-of-sample R² on simulated returns was −0.0033 for a zero-return forecast, −0.0083 for Ridge and −0.0099 for LinearSVR."><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 188" font-family="Albert Sans, sans-serif" style="font-variant-numeric:tabular-nums">
 <text x="4" y="16" font-size="14.6" fill="#232937" text-anchor="start" font-weight="620">Out-of-sample R² on daily returns</text>
@@ -314,22 +286,60 @@ section: home
     </div>
   </dialog>
 </article>
+  <h3 class="topic">Measurement and model evaluation</h3>
+<article class="study" id="chronic-disease-risk" aria-labelledby="chronic-disease-risk-title">
+  <a class="plot" href="https://github.com/vanle2000/Chronic-disease-risks-in-US/blob/main/sql/04_mart_intervention_priority.sql#L35-L59" aria-label="The original SQL assigned weights of 40% to burden, 30% to source mix, 20% to record count and 10% to change."><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 188" font-family="Albert Sans, sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="4" y="16" font-size="14.6" fill="#232937" text-anchor="start" font-weight="620">Weights in the original SQL score</text>
+<text x="4" y="50.5" font-size="13.3" fill="#515b6d" text-anchor="start" font-weight="450">Burden</text>
+<rect x="112" y="38" width="144" height="16" fill="#bbc6db" rx="1.6"/>
+<text x="263" y="50.5" font-size="13.3" fill="#232937" text-anchor="start" font-weight="580">40%</text>
+<text x="4" y="83.5" font-size="13.3" fill="#515b6d" text-anchor="start" font-weight="450">Source mix</text>
+<rect x="112" y="71" width="108" height="16" fill="#7050ae" rx="1.6"/>
+<text x="227" y="83.5" font-size="13.3" fill="#232937" text-anchor="start" font-weight="580">30%</text>
+<text x="4" y="116.5" font-size="13.3" fill="#515b6d" text-anchor="start" font-weight="450">Record count</text>
+<rect x="112" y="104" width="72" height="16" fill="#7050ae" rx="1.6"/>
+<text x="191" y="116.5" font-size="13.3" fill="#232937" text-anchor="start" font-weight="580">20%</text>
+<text x="4" y="149.5" font-size="13.3" fill="#515b6d" text-anchor="start" font-weight="450">Change</text>
+<rect x="112" y="137" width="36" height="16" fill="#bbc6db" rx="1.6"/>
+<text x="155" y="149.5" font-size="13.3" fill="#232937" text-anchor="start" font-weight="580">10%</text>
+<path d="M112 29L112 160" stroke="#abb3bf" stroke-width="1"/>
+<rect x="5" y="172" width="12" height="10" fill="#7050ae" rx="1"/>
+<text x="23" y="182" font-size="13" fill="#515b6d" text-anchor="start" font-weight="450">Reporting characteristics</text>
+</svg></a>
+  <div class="study-copy">
+    <h4 id="chronic-disease-risk-title"><a href="projects/chronic-disease-risk/">Can reporting more data raise a state’s ranking?</a></h4>
+    <p class="finding">I audited my original CDC analysis and found that I had given record counts a 20% weight. That choice could reward more reporting, even if two states had the same disease prevalence.</p>
+    <div class="study-links"><a href="projects/chronic-disease-risk/"><span class="full-label">Study notes</span><span class="short-label">Notes</span></a><a href="https://github.com/vanle2000/Chronic-disease-risks-in-US">Code</a><button type="button" data-figure aria-controls="chronic-disease-risk-detail" aria-haspopup="dialog" hidden><span class="full-label">Figure &amp; data</span><span class="short-label">View data</span></button></div>
+  </div>
+  <dialog class="result-panel" id="chronic-disease-risk-detail" aria-labelledby="chronic-disease-risk-caption">
+    <div class="panel-title"><h3 id="chronic-disease-risk-caption">What the original priority score weighted</h3><form method="dialog"><button type="submit" autofocus>Close</button></form></div>
+    <div class="panel-content">
+      <div class="plot-detail" aria-hidden="true"></div>
+      <table class="audit-table" aria-label="What the original priority score weighted"><thead><tr><th scope="col">Term</th><th scope="col">What the query used</th><th scope="col">Weight</th></tr></thead><tbody><tr><th scope="row">Burden</th><td>Rank of the mean across mixed units</td><td>40%</td></tr><tr><th scope="row">Source mix</th><td>Rank of the share of records from mortality sources</td><td>30%</td></tr><tr><th scope="row">Record count</th><td>Rank of the number of records</td><td>20%</td></tr><tr><th scope="row">Change</th><td>Fractional change from the previous observation</td><td>10%</td></tr></tbody></table>
+      <p>The query labeled records by source. Its mortality term measured the share of rows from mortality data sources. To calculate a mortality rate, I would need the number of deaths and the population at risk over the same period.</p><p>These are the weights written into the SQL formula. The inputs used different scales, so the weights alone cannot tell us how much each term changed any state’s rank.</p>
+      <div class="study-links"><a href="https://github.com/vanle2000/Chronic-disease-risks-in-US/blob/main/sql/04_mart_intervention_priority.sql#L35-L59">Scoring formula</a><a href="https://github.com/vanle2000/Chronic-disease-risks-in-US/blob/main/src/data/preprocessing.py#L131-L134">Source flag</a><a href="https://github.com/vanle2000/Chronic-disease-risks-in-US#audit-of-v1-five-defects-i-found-in-my-own-work">Audit</a></div>
+    </div>
+  </dialog>
+</article>
 </section>
 
 <section id="experience">
   <h2 id="industry">Experience</h2>
-  <div class="record" id="starpoint">
-    <span class="date">2026 – Present</span>
-    <div>
-      <h3>Starpoint Investment <span class="where">Data Scientist</span></h3>
-      <p>I build tools to reconcile invoices and classify expenses. I use a different confidence threshold for each expense category to decide which predictions need human review.</p>
+  <div class="positions" id="starpoint" role="group" aria-labelledby="starpoint-name">
+    <h3 id="starpoint-name">Starpoint Investment</h3>
+    <div class="record">
+      <span class="date">2026 – Present</span>
+      <div>
+        <h4>Data Scientist</h4>
+        <p>I build tools to reconcile invoices and classify expenses. I use a different confidence threshold for each expense category to decide which predictions need human review.</p>
+      </div>
     </div>
-  </div>
-  <div class="record" id="mt">
-    <span class="date">2024 – 2026</span>
-    <div>
-      <h3>M&amp;T Tax Firm <span class="where">Business Intelligence Analyst</span></h3>
-      <p>I automated parts of financial reconciliation and monthly reporting. After the merger, I moved into a data science role at Starpoint.</p>
+    <div class="record" id="mt">
+      <span class="date">2024 – 2026</span>
+      <div>
+        <h4>BI Analyst</h4>
+        <p>I automated parts of financial reconciliation and monthly reporting at M&amp;T Tax Firm before its merger with Starpoint.</p>
+      </div>
     </div>
   </div>
   <div class="record" id="merck">
