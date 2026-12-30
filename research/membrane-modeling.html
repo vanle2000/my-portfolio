@@ -2,14 +2,14 @@
 layout: academic
 permalink: /research/membrane-modeling/
 title: Realistic Membrane Modeling using Complex Lipid Mixtures in Simulation Studies | Elizabeth Van Le
-description: Van Le’s contribution to a 2023 JoVE protocol on the analysis of complex lipid membranes.
+description: My work on molecular dynamics trajectory analysis in the Monje Lab and my contribution to our 2023 JoVE protocol.
 home: false
 home_path: ../../
 prefix: ../../
 section: publication
 ---
 <article class="detail">
-  <p class="meta"><a href="../../#publication">Publication</a> &nbsp; / &nbsp; Computational biophysics</p>
+  <p class="meta"><a href="../../#publication">Publication</a> &nbsp; / &nbsp; Molecular dynamics · Trajectory analysis</p>
   <h1>Realistic Membrane Modeling using Complex Lipid Mixtures in Simulation Studies</h1>
   <p>Oluwatoyin Campbell, <strong>Van Le</strong>, Angela Aguirre, and Viviana Monje-Galvan<br><span class="meta"><i>Journal of Visualized Experiments</i>, 199, e65712 (2023)</span></p>
 <div class="study-links paper-links"><a href="https://doi.org/10.3791/65712">DOI</a><a href="https://pubmed.ncbi.nlm.nih.gov/37677042/">PubMed</a><a href="https://www.jove.com/v/65712/author-spotlight-advancing-cell-membrane-biophysics-exploring">Video</a><a class="bib-file" download href="../../assets/campbell-le-2023.bib">Download .bib</a></div>
@@ -23,18 +23,16 @@ section: publication
   doi = {10.3791/65712},
   pmid = {37677042}
 }</pre><button type="button" aria-live="polite">Copy citation</button></div>
-<p class="lede">A cell membrane contains many different kinds of lipids. In a simulation, how can we tell whether the mixture behaves like the membrane we set out to study?</p>
-<h2>The protocol</h2>
-<p>In the Monje Lab at the University at Buffalo, we developed a protocol for constructing, equilibrating, and analyzing membrane models with complex lipid mixtures. One challenge is deciding when the simulated membrane has settled enough to measure its properties.</p>
+<p class="lede">Our group developed a protocol for building and analyzing membranes made of several kinds of lipids. My part of the project focused on the data that came out of the simulations.</p>
+<h2>From trajectories to measurements</h2>
+<p>Each frame in a molecular dynamics trajectory records the positions of atoms at one point in time. I used Python and MDAnalysis to turn those frames into measurements of membrane thickness, area per lipid, molecular alignment and lateral diffusion.</p>
+<p>We compared two models of the endoplasmic reticulum membrane, one with phosphatidylserine and one without. I helped document the analysis so other researchers could repeat the measurements.</p>
 <figure class="published-media">
   <a class="journal-frame" href="https://www.jove.com/v/65712/author-spotlight-advancing-cell-membrane-biophysics-exploring" aria-label="Watch the published JoVE video protocol"><img src="https://cloudfront.jove.com/CDNSource/teasers/65712.jpg" alt="A researcher working at a computer in the JoVE video protocol" width="1280" height="720" loading="lazy" referrerpolicy="no-referrer"><span class="journal-label">JoVE video protocol</span></a>
   <figcaption>Campbell et al., <i>Journal of Visualized Experiments</i> (2023). <a href="https://doi.org/10.3791/65712">doi:10.3791/65712</a></figcaption>
 </figure>
-<h2>My contribution</h2>
-<p>I used Python and MDAnalysis to follow lipid motion across a molecular dynamics trajectory. I examined the area per lipid and the thickness of the bilayer to see how tightly the molecules packed together. I also analyzed lipid order and lateral diffusion, which describe how the molecules align and move.</p>
-<p>I helped document the analysis so another researcher could repeat the measurements. The protocol appeared in the <i>Journal of Visualized Experiments</i> in September 2023.</p>
-<h2>What I took from this work</h2>
-<p>The most useful check depended on the question. A model could produce a plausible membrane thickness while leaving open whether the lipids moved realistically. I still use that distinction when I evaluate a model. I start by asking what a person plans to infer from the output and which measurement would let them check that inference.</p>
+<h2>My broader work in the Monje Lab</h2>
+<p>I built an end-to-end analytics pipeline to process simulated trajectories and prepare features for prediction with deep learning. The published paper covers the membrane modeling and analysis protocol. The predictive work was part of my broader lab role.</p>
 <p><a href="https://doi.org/10.3791/65712">Read the published protocol</a></p>
-  <p class="back"><a href="../../#publication">Back to publication</a></p>
+<p class="back"><a href="../../#publication">← Back to the publication</a></p>
 </article>

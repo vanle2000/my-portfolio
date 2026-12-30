@@ -1,9 +1,39 @@
+// On small screens, keep the CV visible and move section links into a disclosure.
+// Without JavaScript the links stay in the document flow.
+const menu = document.getElementById('menu');
+const nav = document.getElementById('navigation');
+menu.hidden = false;
+function setMenu(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  menu.textContent = open ? 'Close' : 'Menu';
+}
+function menuIsOpen() {
+  return menu.getAttribute('aria-expanded') === 'true';
+}
+menu.addEventListener('click', () => setMenu(!menuIsOpen()));
+nav.addEventListener('click', event => {
+  if (event.target.closest('a')) setMenu(false);
+});
+document.addEventListener('click', event => {
+  if (menuIsOpen() && !nav.contains(event.target) && !menu.contains(event.target)) setMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menuIsOpen()) {
+    setMenu(false);
+    menu.focus();
+  }
+});
+document.querySelector('header').addEventListener('focusout', event => {
+  if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setMenu(false);
+});
+matchMedia('(max-width: 53rem)').addEventListener('change', () => setMenu(false));
+
 const links = [...document.querySelectorAll('nav a[href^="#"]')];
 if (links.length) {
   const sections = links.map(a => document.getElementById(a.hash.slice(1)));
   const header = document.querySelector('header');
   const motion = matchMedia('screen and (prefers-reduced-motion: no-preference) and (forced-colors: none)');
-  const items = [...document.querySelectorAll('main > section:not(#projects), #projects > .study')];
+  const items = [...document.querySelectorAll('main > section:not(#projects), #projects > .study, #projects > .other')];
   let previousY = window.scrollY;
   let outgoing, restoreTimer;
   function restoreReading() {
@@ -132,12 +162,12 @@ if (handoff) {
   let active = 0;
   function showCase() {
     const item = cases[active];
-    counter.textContent = 'Fictional case ' + (active + 1) + ' of ' + cases.length;
-    next.textContent = active === cases.length - 1 ? 'Start over ↺' : 'Next case →';
+    counter.textContent = 'Example ' + (active + 1) + ' of ' + cases.length;
+    next.textContent = active === cases.length - 1 ? 'Start over' : 'Next case →';
     message.textContent = item.reply || noReply;
     message.classList.toggle('unanswered', !item.reply);
     for (const button of buttons) button.setAttribute('aria-pressed','false');
-    feedback.textContent = 'Choose an answer to compare it with the scoring guide.';
+    feedback.textContent = '';
   }
   buttons.forEach((button, index) => {
     button.addEventListener('click', () => {
@@ -145,7 +175,7 @@ if (handoff) {
       buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
       const verdict = document.createElement('strong');
       verdict.textContent = index === item.answer
-        ? 'You and the guide agree. '
+        ? 'That matches the guide. '
         : 'The guide says “' + buttons[item.answer].textContent + '.” ';
       feedback.replaceChildren(verdict, item.reason);
     });
@@ -187,7 +217,7 @@ for (const study of document.querySelectorAll('.study')) {
 
 // Preserve the journal link if the publisher cannot serve its preview image.
 for (const img of document.querySelectorAll('.journal-frame img')) {
-  const hideImage = () => { img.hidden = true; };
+  const hideImage = () => { img.hidden = true; img.parentElement.classList.add('video-link'); };
   img.addEventListener('error', hideImage, {once:true});
   if (img.complete && !img.naturalWidth) hideImage();
 }

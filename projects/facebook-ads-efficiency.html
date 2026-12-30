@@ -1,25 +1,25 @@
 ---
 layout: academic
 permalink: /projects/facebook-ads-efficiency/
-title: Which ad spending decisions warrant an experiment? | Elizabeth Van Le
-description: A proposed randomized test of advertising budget allocation using a public Kaggle dataset.
+title: Which ad spending should we reconsider? | Elizabeth Van Le
+description: I measured the share of ad spending with no approved conversions and proposed a randomized comparison of two budget policies.
 home: false
 home_path: ../../
 prefix: ../../
 section: projects
 ---
 <article class="detail">
-  <p class="meta"><a href="../../#projects">Projects</a> &nbsp; / &nbsp; Facebook ads · Experiment design</p>
-  <h1>Which ad spending decisions warrant an experiment?</h1>
-
-<p class="lede">An ad that records no approved conversions looks like an obvious place to cut spending. I wanted to know how much of the budget fell into that group and what we would need to learn before moving it.</p>
-<h2>What the records show</h2>
-<p>I used the public Kaggle sales conversion dataset to compare spend, clicks, and approved conversions. I separated ads with no approved conversions before calculating cost per conversion. Otherwise, a division by zero could make that spending disappear from the analysis.</p>
-<p>Some audiences cost more to reach than others. The records also reflect targeting and bidding decisions. To find out whether changing the allocation would help, I would need to compare two strategies under similar conditions.</p>
-<h2>How I would test a new allocation</h2>
-<p>I outlined a randomized comparison of the existing budget and a reallocation strategy. I would group segments by historical cost per approved conversion, randomize within each group, and compare cost per approved conversion across arms. The next design steps are to estimate the required sample size and check whether overlapping audiences could affect both arms.</p>
-<p>I would also track the total number of approved conversions. Lower cost per conversion could come at the expense of reaching fewer customers.</p>
-<h2>Analysis and data</h2>
-<div class="links"><a href="https://github.com/vanle2000/Facebook-ads-lose-efficiency-after-audience-saturation/blob/main/reports/executive_summary.md">[Report]</a> <a href="https://github.com/vanle2000/Facebook-ads-lose-efficiency-after-audience-saturation/blob/main/data/raw/Facebook_ads_KAG.csv">[Source data]</a> <a href="https://github.com/vanle2000/Facebook-ads-lose-efficiency-after-audience-saturation">[Code]</a></div>
-  <p class="back"><a href="../../#projects">Back to projects</a></p>
+  <p class="meta"><a href="../../#projects">Projects</a> &nbsp; / &nbsp; Advertising · Experiment design</p>
+  <h1>Which ad spending should we reconsider?</h1>
+  <p class="lede">In a public dataset of 1,143 ads from one advertiser, 559 had no approved conversions. Together they accounted for $14,754.42, or 25.1% of the budget.</p>
+  <h2>Where the budget went</h2>
+  <p>Cost per approved conversion is undefined for an ad with no approved conversions. Dropping those rows would also drop a quarter of the spending. I grouped ads by approved conversions and summed spending within each group.</p>
+  <table class="ads-table" aria-label="Spending by approved conversions per ad"><thead><tr><th scope="col">Approved per ad</th><th scope="col">Ads</th><th scope="col">Spend</th><th scope="col">Spend share</th></tr></thead><tbody><tr><th scope="row">0</th><td>559</td><td>$14,754.42</td><td>25.1%</td></tr><tr><th scope="row">1</th><td>403</td><td>$14,669.49</td><td>25.0%</td></tr><tr><th scope="row">2</th><td>86</td><td>$10,017.36</td><td>17.1%</td></tr><tr><th scope="row">3+</th><td>95</td><td>$19,263.96</td><td>32.8%</td></tr><tr><th scope="row">All ads</th><td>1,143</td><td>$58,705.23</td><td>100%</td></tr></tbody></table>
+  <p>Some ads reached more expensive audiences. Bidding and targeting decisions also shaped who saw each ad. These records tell me how the advertiser spent its budget. They leave open how many customers a different allocation would have reached.</p>
+  <h2>A proposed experiment</h2>
+  <p>I’d compare the current allocation with a rule that shifts spending toward segments with lower historical costs. I’d form groups of similar segments, randomize the budget policy within groups and hold total spending fixed. Before running the test, I’d check audience overlap and estimate the sample size needed.</p>
+  <p>For each arm I’d divide total spending by total approved conversions and also report the number of conversions. The test would tell us whether reallocating the budget helps. The 25.1% figure describes past spending. Potential savings remain unknown.</p>
+  <h2>Analysis and data</h2>
+  <div class="links"><a href="https://github.com/vanle2000/Facebook-ads-lose-efficiency-after-audience-saturation/blob/main/reports/executive_summary.md">Report</a> <a href="https://github.com/vanle2000/Facebook-ads-lose-efficiency-after-audience-saturation/blob/main/data/raw/Facebook_ads_KAG.csv">Source data</a> <a href="https://github.com/vanle2000/Facebook-ads-lose-efficiency-after-audience-saturation">Code</a></div>
+  <p class="back"><a href="../../#facebook-ads-efficiency">← Back to projects</a></p>
 </article>

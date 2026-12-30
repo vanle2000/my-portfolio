@@ -1,27 +1,33 @@
 ---
 layout: academic
 permalink: /projects/stock-data-pipeline/
-title: Why a near-perfect price forecast can be misleading | Elizabeth Van Le
-description: On simulated data, copying today’s price explained 99.7% of the variation in tomorrow’s price. When I switched to daily returns and evaluated on future observations, neither fitted model beat a zero-return forecast.
+title: Why did copying yesterday’s price score so well? | Elizabeth Van Le
+description: I tested ridge regression and support vector regression on simulated daily returns. Neither beat a zero-return forecast on average across five test windows.
 home: false
 home_path: ../../
 prefix: ../../
 section: projects
 ---
 <article class="detail">
-  <p class="meta"><a href="../../#projects">Projects</a> &nbsp; / &nbsp; Financial time series · Model evaluation</p>
-  <h1>Why a near-perfect price forecast can be misleading</h1>
-
-<p class="lede">On a simulated price series, a forecast that simply copied today’s closing price achieved an R² of 0.997. I used that result to ask what the evaluation was rewarding.</p>
-<h2>A baseline that exposed the problem</h2>
-<p>I simulated 2,500 prices using geometric Brownian motion with independent shocks. Consecutive prices shared almost all their variation. Predicting that the next price would equal the current one therefore earned a high score, even though that rule had no information about the next shock.</p>
-<figure class="diagram"><img alt="A slowly varying simulated price series above a noisy series of daily returns." src="../../assets/figures/stock.svg"><figcaption>The first 350 prices and one-period returns from the seeded simulation. Each panel uses its own scale.</figcaption></figure>
-<h2>Changing the prediction target</h2>
-<p>I switched the target to the next day’s percentage change and used an expanding training window. Each test period followed the training data, with a one-day gap. I compared two fitted models with a forecast of zero return.</p>
-<table aria-label="Mean out-of-sample scores in the simulation"><thead><tr><th scope="col">Forecast</th><th scope="col">Out-of-sample R²</th></tr></thead>
-<tbody><tr><td>Zero return</td><td>−0.003</td></tr><tr><td>Ridge regression</td><td>−0.008</td></tr><tr><td>Linear support vector regression</td><td>−0.010</td></tr></tbody></table>
-<p>Neither fitted model improved on the baseline. This simulation shows how a high score on price levels can coexist with weak forecasts of changes. It leaves the question of performance on real securities open.</p>
-<h2>Reproduction</h2>
-<div class="links"><a href="https://github.com/vanle2000/Stock-based-Recommendation-System/blob/main/src/models/returns_prediction.py">[Simulation code]</a> <a href="https://github.com/vanle2000/Stock-based-Recommendation-System/blob/main/tests/test_returns_prediction.py">[Tests]</a> <a href="https://github.com/vanle2000/Stock-based-Recommendation-System">[Repository]</a></div>
-  <p class="back"><a href="../../#projects">Back to projects</a></p>
+  <p class="meta"><a href="../../#projects">Projects</a> &nbsp; / &nbsp; Time series · Model evaluation</p>
+  <h1>Why did copying yesterday’s price score so well?</h1>
+  <p class="lede">On 2,500 simulated prices, copying the most recent close earned an R² of 0.9973. That made me wonder how much of the score I could explain without predicting a single price change.</p>
+  <h2>Why price levels are easy to predict here</h2>
+  <p>I simulated prices with geometric Brownian motion and independent shocks. Each new price starts close to the previous one. A forecast that simply repeats today’s closing price can explain most of the variation in tomorrow’s price without anticipating the next shock.</p>
+  <figure class="diagram"><img alt="A slowly varying simulated price series above a noisy series of daily returns." src="../../assets/figures/stock.svg"><figcaption>The first 350 prices and one-period returns from the seeded simulation. Each panel uses its own scale.</figcaption></figure>
+  <h2>Forecasting the next day’s return</h2>
+  <p>I changed the target to the next day’s percentage change. I trained ridge regression and a linear support vector regressor on an expanding window, left a one-day gap, then tested each model on the next 414 days. I repeated the comparison across five test windows.</p>
+  <table>
+    <caption>Out-of-sample R² for daily returns</caption>
+    <thead><tr><th scope="col">Forecast</th><th scope="col">Mean R²</th><th scope="col">Windows above baseline</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Zero return</th><td>−0.0033</td><td>Baseline</td></tr>
+      <tr><th scope="row">Ridge</th><td>−0.0083</td><td>2 of 5</td></tr>
+      <tr><th scope="row">LinearSVR</th><td>−0.0099</td><td>2 of 5</td></tr>
+    </tbody>
+  </table>
+  <p>Both fitted models won two individual windows. Neither beat the zero-return forecast on average. These results describe one simulated series. Testing the same approach on real securities would be a separate experiment.</p>
+  <h2>Reproduce the analysis</h2>
+  <div class="links"><a href="https://github.com/vanle2000/Stock-based-Recommendation-System/blob/main/src/models/returns_prediction.py">Simulation code</a> <a href="https://github.com/vanle2000/Stock-based-Recommendation-System/blob/main/tests/test_returns_prediction.py">Tests</a> <a href="https://github.com/vanle2000/Stock-based-Recommendation-System">Repository</a></div>
+  <p class="back"><a href="../../#stock-data-pipeline">← Back to projects</a></p>
 </article>

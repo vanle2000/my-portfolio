@@ -1,0 +1,35 @@
+---
+layout: academic
+permalink: /research/llm-as-a-judge/
+title: When should an AI agent ask for clarification? | Elizabeth Van Le
+description: A proposed study of LLM judges, confidence calibration and the effect of clarification on task completion in multi-agent systems.
+home: false
+home_path: ../../
+prefix: ../../
+section: research
+---
+<article class="detail">
+  <p class="meta"><a href="../../#research">Research</a> &nbsp; / &nbsp; LLM-as-a-Judge · Proposed study</p>
+  <h1>When should an AI agent ask for clarification?</h1>
+  <p class="lede">One agent sends a task to another and gets a delivery receipt. The first agent moves on. If nobody accepted the task, it can quietly disappear from the queue.</p>
+  <p>At work, I’m exploring whether a large language model can judge these handoffs. I’m interested in two decisions. Has the receiving agent taken responsibility? If the judge is uncertain, what should the system do next?</p>
+  <p class="annotation">This is a study plan. The <a href="../../#llm-as-a-judge">three examples on the homepage</a> use fictional messages and a written scoring guide. They illustrate the task without using company records or reporting model results.</p>
+  <h2>What would count as a correct judgment?</h2>
+  <p>I’d start with pairs of fictional conversations that differ only in the receiving agent’s reply. Two reviewers would independently label each record as accepted, declined or unresolved. I’d report how often they disagree and ask them to resolve disagreements before comparing the judge with their labels.</p>
+  <p>A judge can be confident that a handoff is unresolved. It can also be unsure how to interpret a reply. I want to measure those two situations separately.</p>
+  <h2>How well does the judge know when it’s wrong?</h2>
+  <p>I’d ask the judge to assign a probability to each label. If it gives its preferred answer 80% confidence, how often do reviewers agree with that answer? I’d compare the model’s stated confidence with a second estimate based on how often its verdict changes across repeated runs.</p>
+  <p>I’d fit a calibration model on one set of examples, then test it on new task types. I’d keep variations of the same conversation together to avoid leaking nearly identical cases into the test set. I’d report a reliability diagram and a Brier score, which measures the error in the predicted probabilities.</p>
+  <h2>From a confidence score to a decision</h2>
+  <p>I’d compare a simple rule that looks for explicit acceptance or refusal with a rule that uses the judge’s calibrated confidence. A high-confidence “accepted” verdict would transfer ownership. A clear refusal would return the task to the sender. For an unresolved handoff or a low-confidence verdict, the system would ask for clarification. If the reply left the case in doubt, a person could review it.</p>
+  <p>As I vary the confidence threshold, I’d measure the proportion of handoffs the system handles automatically and the error rate among those decisions. I’d count false acceptances separately because they can leave tasks unattended.</p>
+  <h2>Does asking actually help?</h2>
+  <p>Ambiguous tasks may be harder to finish even before an agent asks a question. Comparing past cases with and without a follow-up could therefore give a misleading answer. I explored that kind of selection bias in my <a href="../../projects/criteo-uplift-causal/">Criteo experiment</a>.</p>
+  <p>In a simulated workflow, I’d randomly assign eligible, uncertain handoffs to one clarification request or to the usual routing rule. I’d compare the share of tasks completed by a fixed deadline across the two groups, with a confidence interval for the difference. I’d also track delays and human reviews. That would let me estimate the effect of the policy in this setting.</p>
+  <h2>Related work</h2>
+  <ul class="reading">
+    <li><a href="https://aclanthology.org/2026.acl-industry.14/">Calibrating LLM Judges</a> · ACL 2026. A way to estimate a judge’s uncertainty when its hidden states are available.</li>
+    <li><a href="https://proceedings.mlr.press/v97/geifman19a.html">SelectiveNet</a> · ICML 2019. A framework for studying errors alongside the share of predictions a model chooses to make.</li>
+  </ul>
+  <p class="back"><a href="../../#research">← Back to current research</a></p>
+</article>
